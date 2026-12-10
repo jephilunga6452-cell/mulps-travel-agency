@@ -90,30 +90,66 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && serviceModal.classList.contains("open")) closeServiceForm();
 });
 
-serviceForm.addEventListener("submit", event => {
+serviceForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!serviceForm.reportValidity()) return;
+  const submitButton = serviceForm.querySelector('[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "Envoi en cours...";
   const data = new FormData(serviceForm);
-  const details = [
-    "Bonjour MULPS TRAVEL AGENCY,",
-    "Nouvelle demande depuis le site web",
-    "Service : " + serviceNames[activeService],
-    "Nom : " + data.get("name"),
-    "Téléphone : " + data.get("phone"),
-    data.get("passportNeed") ? "Démarche passeport : " + data.get("passportNeed") : "",
-    data.get("visaCountry") ? "Destination visa : " + data.get("visaCountry") : "",
-    data.get("visaPurpose") ? "Motif : " + data.get("visaPurpose") : "",
-    data.get("flightFrom") ? "Départ : " + data.get("flightFrom") : "",
-    data.get("flightTo") ? "Destination : " + data.get("flightTo") : "",
-    data.get("flightWhen") ? "Date de départ : " + data.get("flightWhen") : "",
-    data.get("flightType") ? "Trajet : " + data.get("flightType") : "",
-    data.get("flightReturnWhen") ? "Date de retour : " + data.get("flightReturnWhen") : "",
-    data.get("otherNeed") ? "Besoin : " + data.get("otherNeed") : "",
-    data.get("details") ? "Informations complémentaires : " + data.get("details") : ""
-  ].filter(Boolean).join("\n");
-  const whatsappUrl = "https://wa.me/256790266167?text=" + encodeURIComponent(details);
-  alert("Merci ! Nous avons bien reçu votre demande concernant : " + serviceNames[activeService] + ". Notre Secrétariat va l’examiner et prendra contact avec vous pour les prochaines étapes. MULPS TRAVEL AGENCY vous remercie pour votre confiance.");
-  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  const detailFields = {
+    passportNeed: data.get("passportNeed") || "",
+    visaCountry: data.get("visaCountry") || "",
+    visaPurpose: data.get("visaPurpose") || "",
+    flightFrom: data.get("flightFrom") || "",
+    flightTo: data.get("flightTo") || "",
+    flightWhen: data.get("flightWhen") || "",
+    flightType: data.get("flightType") || "",
+    flightReturnWhen: data.get("flightReturnWhen") || "",
+    otherNeed: data.get("otherNeed") || "",
+    additionalDetails: data.get("details") || ""
+  };
+  try {
+    const response = await fetch("/api/requests", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        name: data.get("name"),
+        phone: data.get("phone"),
+        service: serviceNames[activeService],
+        details: detailFields
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Envoi impossible.");
+    const whatsappText = [
+      "Bonjour MULPS TRAVEL AGENCY,",
+      "Nouvelle demande enregistrée sur le site.",
+      "Référence : " + result.reference,
+      "Service : " + serviceNames[activeService],
+      "Nom : " + data.get("name"),
+      "Téléphone : " + data.get("phone"),
+      detailFields.passportNeed ? "Démarche passeport : " + detailFields.passportNeed : "",
+      detailFields.visaCountry ? "Destination visa : " + detailFields.visaCountry : "",
+      detailFields.visaPurpose ? "Motif : " + detailFields.visaPurpose : "",
+      detailFields.flightFrom ? "Départ : " + detailFields.flightFrom : "",
+      detailFields.flightTo ? "Destination : " + detailFields.flightTo : "",
+      detailFields.flightWhen ? "Date de départ : " + detailFields.flightWhen : "",
+      detailFields.flightType ? "Trajet : " + detailFields.flightType : "",
+      detailFields.flightReturnWhen ? "Date de retour : " + detailFields.flightReturnWhen : "",
+      detailFields.otherNeed ? "Besoin : " + detailFields.otherNeed : "",
+      detailFields.additionalDetails ? "Précisions : " + detailFields.additionalDetails : ""
+    ].filter(Boolean).join("\n");
+    alert("Merci ! Votre demande " + result.reference + " a bien été reçue par MULPS TRAVEL AGENCY. Notre Secrétariat va l’examiner et prendra contact avec vous.");
+    closeServiceForm();
+    serviceForm.reset();
+    window.open("https://wa.me/256790266167?text=" + encodeURIComponent(whatsappText), "_blank", "noopener,noreferrer");
+  } catch (error) {
+    alert(error.message || "Votre demande n'a pas pu être enregistrée. Veuillez réessayer ou contacter notre Secrétariat.");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Envoyer ma demande";
+  }
 });
 
 document.getElementById("contactForm").addEventListener("submit", event => {
