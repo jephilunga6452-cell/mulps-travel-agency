@@ -62,8 +62,8 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
 .fine-print{font-size:10px;line-height:1.6;color:#8996a8;margin:18px 0 0}
 .passport-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .passport-image-wrap{position:relative;padding:0 30px 30px 0}.passport-image-wrap:before{content:"";position:absolute;inset:30px 0 0 30px;border:2px solid var(--gold);border-radius:14px}
-.passport-image-wrap>img{position:relative;width:100%;height:380px;object-fit:cover;border-radius:13px;box-shadow:0 16px 40px #0b2e5c24}
-.image-caption{position:absolute;right:0;bottom:0;background:var(--navy);color:#fff;padding:16px 20px;border-radius:10px;max-width:265px}
+.passport-image-wrap>img{position:relative;width:100%;height:auto;max-height:380px;object-fit:contain;object-position:center;background:#f5f8fc;border-radius:13px;box-shadow:0 16px 40px #0b2e5c24}
+.image-caption{position:relative;margin:-8px 0 0 auto;background:var(--navy);color:#fff;padding:16px 20px;border-radius:10px;max-width:265px}
 .image-caption span,.image-caption strong{display:block}.image-caption span{font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}.image-caption strong{font-size:13px;line-height:1.4;margin-top:4px}
 .passport-copy>p,.flight-copy>p{font-size:14px;color:var(--muted);line-height:1.8;margin:20px 0}
 .check-list{list-style:none;padding:0;margin:22px 0 27px}.check-list li{display:flex;gap:12px;align-items:flex-start;margin:12px 0;font-size:13px;color:#40536d}.check-list span{width:21px;height:21px;flex:0 0 21px;display:grid;place-items:center;background:#fff3c9;color:#9b7100;border-radius:50%;font-weight:900;font-size:12px}
@@ -100,7 +100,7 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
  .quick-grid{grid-template-columns:1fr}.quick-item{border-right:0;border-bottom:1px solid var(--line);padding:14px 17px}.quick-item:last-child{border-bottom:0}
  .section{padding:64px 0}.section-heading{display:block}.section-heading>p{margin-top:15px}.service-cards{grid-template-columns:1fr}.service-card{min-height:unset}
  .visa-grid{grid-template-columns:1fr 1fr;gap:11px}.visa-card>img{height:145px}.visa-card-body{padding:13px}.visa-card h3{font-size:17px}.visa-card p{font-size:11px;min-height:0}
- .passport-grid,.flight-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.passport-image-wrap>img{height:300px}.passport-copy h2,.flight-copy h2{font-size:34px}
+ .passport-grid,.flight-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.passport-image-wrap>img{height:auto;max-height:300px}.passport-copy h2,.flight-copy h2{font-size:34px}
  .flight-image img{height:280px}.contact-band-inner{display:block}.contact-band .btn{margin-top:18px}.contact-band h2{font-size:26px}
  .footer-main{grid-template-columns:1fr 1fr;gap:28px 20px;padding:42px 0}.footer-brand{grid-column:1/-1}
  .footer-bottom .container{display:block;text-align:center}.footer-bottom span{display:block;margin:4px}
