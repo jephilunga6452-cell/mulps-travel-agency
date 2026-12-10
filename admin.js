@@ -29,3 +29,5 @@ $("messageForm").onsubmit=async e=>{e.preventDefault();try{await api("/internal-
 async function loadMessages(){const d=await api("/internal-messages");$("messages").innerHTML=d.messages.map(m=>'<article><b>'+esc(m.sender_email||"Personnel")+'</b><small>'+fmt(m.created_at)+'</small><p>'+esc(m.message)+'</p></article>').join("")}
 async function loadAudit(){const d=await api("/audit");$("auditList").innerHTML=d.logs.map(x=>'<p><b>'+esc(x.actor_email||"système")+'</b> · '+esc(x.action)+' '+esc(x.entity_type)+' #'+esc(x.entity_id)+' · '+fmt(x.created_at)+(x.reason?" · Motif : "+esc(x.reason):"")+'</p>').join("")}
 start();
+const passwordToggle=$("toggleLoginPassword");
+if(passwordToggle){passwordToggle.onclick=()=>{const field=$("loginPassword"),show=field.type==="password";field.type=show?"text":"password";passwordToggle.classList.toggle("is-visible",show);passwordToggle.setAttribute("aria-pressed",String(show));passwordToggle.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe");passwordToggle.title=show?"Masquer le mot de passe":"Afficher le mot de passe";};}
