@@ -14,3 +14,11 @@
 .secretariat-workspace #paymentPanel{border-left:4px solid #1681b8}
 #messagesPanel{border-left:4px solid #dce6f2}
 @media(max-width:760px){.workspace-banner{align-items:flex-start;flex-direction:column;padding:20px}.account-box{justify-content:flex-start}}
+
+.password-field{position:relative;display:flex;align-items:center}
+.panel .password-field input{padding-right:48px;margin-top:6px}
+.password-toggle{position:absolute;right:5px;top:calc(50% + 3px);transform:translateY(-50%);width:38px;height:36px;border:0;background:transparent;color:#526782;border-radius:6px;display:grid;place-items:center;cursor:pointer}
+.password-toggle:hover{background:#edf4ff;color:var(--navy)}
+.password-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.eye-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.password-toggle.is-visible{color:var(--blue)}
