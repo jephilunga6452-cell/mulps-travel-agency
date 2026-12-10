@@ -13,6 +13,7 @@ document.querySelectorAll(".main-nav a").forEach(link => {
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const serviceModal = document.getElementById("serviceModal");
+const serviceDialog = serviceModal.querySelector(".service-dialog");
 const serviceForm = document.getElementById("serviceRequestForm");
 const modalTitle = document.getElementById("serviceModalTitle");
 const modalIntro = document.getElementById("serviceModalIntro");
@@ -29,7 +30,9 @@ const serviceNames = {
   other: "Autre démarche administrative"
 };
 let activeService = "passport";
+let closeHoverTimer;
 function openServiceForm(service) {
+  window.clearTimeout(closeHoverTimer);
   activeService = service;
   modalTitle.textContent = serviceNames[service];
   modalIntro.textContent = "Complétez les informations ci-dessous. Votre demande sera préparée pour le secrétariat MULPS TRAVEL AGENCY.";
@@ -48,19 +51,29 @@ function openServiceForm(service) {
   serviceModal.classList.add("open");
   serviceModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
-  document.getElementById("reqName").focus();
 }
 function closeServiceForm() {
+  window.clearTimeout(closeHoverTimer);
   serviceModal.classList.remove("open");
   serviceModal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
+function scheduleHoverClose() {
+  window.clearTimeout(closeHoverTimer);
+  closeHoverTimer = window.setTimeout(closeServiceForm, 180);
+}
 document.querySelectorAll(".sm-item[data-service]").forEach(button => {
+  button.addEventListener("mouseenter", () => openServiceForm(button.dataset.service));
+  button.addEventListener("mouseleave", scheduleHoverClose);
+  button.addEventListener("focus", () => openServiceForm(button.dataset.service));
   button.addEventListener("click", () => openServiceForm(button.dataset.service));
 });
+serviceDialog.addEventListener("mouseenter", () => window.clearTimeout(closeHoverTimer));
+serviceDialog.addEventListener("mouseleave", closeServiceForm);
 serviceModal.querySelector(".modal-close").addEventListener("click", closeServiceForm);
-serviceModal.addEventListener("click", event => { if (event.target === serviceModal) closeServiceForm(); });
-document.addEventListener("keydown", event => { if (event.key === "Escape" && serviceModal.classList.contains("open")) closeServiceForm(); });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && serviceModal.classList.contains("open")) closeServiceForm();
+});
 
 serviceForm.addEventListener("submit", event => {
   event.preventDefault();
