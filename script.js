@@ -112,6 +112,7 @@ serviceForm.addEventListener("submit", event => {
     data.get("details") ? "Informations complémentaires : " + data.get("details") : ""
   ].filter(Boolean).join("\n");
   const whatsappUrl = "https://wa.me/256790266167?text=" + encodeURIComponent(details);
+  alert("Merci ! Nous avons bien reçu votre demande concernant : " + serviceNames[activeService] + ". Notre Secrétariat va l’examiner et prendra contact avec vous pour les prochaines étapes. MULPS TRAVEL AGENCY vous remercie pour votre confiance.");
   window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
 
