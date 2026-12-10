@@ -56,8 +56,6 @@ function closeServiceForm() {
   document.body.style.overflow = "";
 }
 document.querySelectorAll(".sm-item[data-service]").forEach(button => {
-  button.addEventListener("mouseenter", () => openServiceForm(button.dataset.service));
-  button.addEventListener("focus", () => openServiceForm(button.dataset.service));
   button.addEventListener("click", () => openServiceForm(button.dataset.service));
 });
 serviceModal.querySelector(".modal-close").addEventListener("click", closeServiceForm);
