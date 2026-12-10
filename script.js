@@ -23,6 +23,19 @@ const fieldGroups = {
   flight: ["flightFields", "flightDestination", "flightDate", "flightTrip"],
   other: ["otherFields"]
 };
+const returnDateGroup = document.getElementById("flightReturnDate");
+const tripTypeSelect = document.getElementById("flightType");
+const returnDateInput = document.getElementById("flightReturnWhen");
+const departureDateInput = document.getElementById("flightWhen");
+function syncReturnDateField() {
+  const isRoundTrip = tripTypeSelect.value === "Aller-retour";
+  returnDateGroup.hidden = !isRoundTrip;
+  returnDateInput.required = isRoundTrip;
+  if (!isRoundTrip) returnDateInput.value = "";
+  returnDateInput.min = departureDateInput.value || "";
+}
+tripTypeSelect.addEventListener("change", syncReturnDateField);
+departureDateInput.addEventListener("change", syncReturnDateField);
 const serviceNames = {
   passport: "Passeport congolais à Kampala",
   visa: "Accompagnement visa",
@@ -45,9 +58,11 @@ function openServiceForm(service) {
     const group = document.getElementById(id);
     group.hidden = false;
     group.querySelectorAll("input,select,textarea").forEach(input => {
-      input.required = input.id === "passportNeed" || input.id === "visaCountry" || ["flightFrom","flightTo"].includes(input.id) || input.id === "otherNeed";
+      input.required = input.id === "passportNeed" || input.id === "visaCountry" || ["flightFrom","flightTo","flightWhen"].includes(input.id) || input.id === "otherNeed";
     });
   });
+  if (service === "flight") syncReturnDateField();
+  else { returnDateGroup.hidden = true; returnDateInput.required = false; }
   serviceModal.classList.add("open");
   serviceModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -90,8 +105,9 @@ serviceForm.addEventListener("submit", event => {
     data.get("visaPurpose") ? "Motif : " + data.get("visaPurpose") : "",
     data.get("flightFrom") ? "Départ : " + data.get("flightFrom") : "",
     data.get("flightTo") ? "Destination : " + data.get("flightTo") : "",
-    data.get("flightWhen") ? "Date souhaitée : " + data.get("flightWhen") : "",
+    data.get("flightWhen") ? "Date de départ : " + data.get("flightWhen") : "",
     data.get("flightType") ? "Trajet : " + data.get("flightType") : "",
+    data.get("flightReturnWhen") ? "Date de retour : " + data.get("flightReturnWhen") : "",
     data.get("otherNeed") ? "Besoin : " + data.get("otherNeed") : "",
     data.get("details") ? "Informations complémentaires : " + data.get("details") : ""
   ].filter(Boolean).join("\n");
