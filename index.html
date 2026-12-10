@@ -52,9 +52,9 @@
       .service-marquee .sm-item .sm-icon{font-size:1.15em}
       .service-marquee .sm-item:focus-visible{outline:3px solid #f6bd18;outline-offset:3px}
       @keyframes sm-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-      .service-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,19,45,.68)}
+      .service-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,19,45,.68);pointer-events:none}
       .service-modal.open{display:flex}
-      .service-dialog{position:relative;width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.28)}
+      .service-dialog{position:relative;width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.28);pointer-events:auto}
       .service-dialog h2{color:#082f70;margin:0 38px 6px 0;font-size:1.65rem}
       .service-dialog .modal-intro{color:#65748b;margin:0 0 20px}
       .service-dialog .modal-close{position:absolute;right:18px;top:16px;border:0;background:#eef3f9;border-radius:50%;width:38px;height:38px;font-size:1.4rem;cursor:pointer}
