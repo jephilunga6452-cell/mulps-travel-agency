@@ -1,7 +1,7 @@
 require("dotenv").config();
-const express=require("express"), session=require("express-session"), PgStore=require("connect-pg-simple")(session), {Pool}=require("pg"), bcrypt=require("bcryptjs"), helmet=require("helmet"), rateLimit=require("express-rate-limit"), crypto=require("crypto"), fs=require("fs"), path=require("path");
+const express=require("express"), cors=require("cors"), session=require("express-session"), PgStore=require("connect-pg-simple")(session), {Pool}=require("pg"), bcrypt=require("bcryptjs"), helmet=require("helmet"), rateLimit=require("express-rate-limit"), crypto=require("crypto"), fs=require("fs"), path=require("path");
 const app=express(), pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL&&process.env.DATABASE_URL.includes("render.com")?{rejectUnauthorized:false}:undefined});
-app.set("trust proxy",1); app.use(helmet({contentSecurityPolicy:false})); app.use(express.json({limit:"30kb"}));
+app.set("trust proxy",1); app.use(cors({origin:["https://mulps-travel-preview.onrender.com"],credentials:true})); app.use(helmet({contentSecurityPolicy:false})); app.use(express.json({limit:"30kb"}));
 app.use(session({store:new PgStore({pool,tableName:"user_sessions",createTableIfMissing:true}),secret:process.env.SESSION_SECRET,resave:false,saveUninitialized:false,cookie:{httpOnly:true,secure:"auto",sameSite:"lax",maxAge:8*60*60*1000}}));
 const loginLimiter=rateLimit({windowMs:15*60*1000,limit:10,standardHeaders:true,legacyHeaders:false});
 const clean=s=>String(s??"").trim().slice(0,2000);
