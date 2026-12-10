@@ -44,24 +44,39 @@
     <style>
       .service-marquee{background:#f3f7fc;border-bottom:1px solid #dce6f2;overflow:hidden;padding:12px 0}
       .service-marquee .sm-track{display:flex;width:max-content;animation:sm-scroll 48s linear infinite}
-      .service-marquee:hover .sm-track{animation-play-state:paused}
+      .service-marquee:hover .sm-track,.service-marquee:focus-within .sm-track{animation-play-state:paused}
       .service-marquee .sm-group{display:flex;align-items:center;gap:12px;padding-right:12px}
-      .service-marquee .sm-item{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border-radius:999px;padding:10px 17px;background:#fff;color:#082f70;border:1px solid #dce6f2;font-weight:700;box-shadow:0 3px 12px rgba(8,47,112,.06)}
+      .service-marquee .sm-item{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border-radius:999px;padding:10px 17px;background:#fff;color:#082f70;border:1px solid #dce6f2;font:700 1rem inherit;cursor:pointer;box-shadow:0 3px 12px rgba(8,47,112,.06)}
       .service-marquee .sm-item.passport{background:#082f70;color:#fff;border-color:#082f70;padding:12px 22px;font-size:1.02rem}
       .service-marquee .sm-item.passport strong{color:#ffd45a}
       .service-marquee .sm-item .sm-icon{font-size:1.15em}
+      .service-marquee .sm-item:focus-visible{outline:3px solid #f6bd18;outline-offset:3px}
       @keyframes sm-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      .service-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,19,45,.68)}
+      .service-modal.open{display:flex}
+      .service-dialog{position:relative;width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.28)}
+      .service-dialog h2{color:#082f70;margin:0 38px 6px 0;font-size:1.65rem}
+      .service-dialog .modal-intro{color:#65748b;margin:0 0 20px}
+      .service-dialog .modal-close{position:absolute;right:18px;top:16px;border:0;background:#eef3f9;border-radius:50%;width:38px;height:38px;font-size:1.4rem;cursor:pointer}
+      .service-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+      .service-form-grid .full{grid-column:1/-1}
+      .service-dialog label{display:block;font-weight:700;font-size:.9rem;color:#18345d;margin-bottom:5px}
+      .service-dialog input,.service-dialog select,.service-dialog textarea{width:100%;border:1px solid #d4deea;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#10264b}
+      .service-dialog input:focus,.service-dialog select:focus,.service-dialog textarea:focus{outline:2px solid #8bbcf0;border-color:#0756b7}
+      .service-dialog .modal-submit{width:100%;margin-top:18px;border:0;cursor:pointer}
+      .service-dialog .modal-note{display:block;color:#65748b;font-size:.8rem;margin-top:10px}
+      @media(max-width:600px){.service-dialog{padding:22px 18px}.service-form-grid{grid-template-columns:1fr}.service-form-grid .full{grid-column:auto}}
       @media(prefers-reduced-motion:reduce){.service-marquee .sm-track{animation:none}.service-marquee{overflow-x:auto}}
     </style>
     <section class="service-marquee" aria-label="Services de MULPS Travel Agency">
       <div class="sm-track">
         <div class="sm-group">
-          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Facilitation & accompagnement</span>
-          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais</strong> · Orientation du dossier</span>
-          <span class="sm-item"><span class="sm-icon">◎</span> Visas Canada, Brésil, Schengen & Chine</span>
-          <span class="sm-item"><span class="sm-icon">✈</span> Billets d'avion · Afrique & international</span>
-          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Contactez notre équipe</span>
-          <span class="sm-item"><span class="sm-icon">✦</span> Autres démarches administratives</span>
+          <button type="button" class="sm-item passport" data-service="passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Facilitation & accompagnement</button>
+          <button type="button" class="sm-item passport" data-service="passport"><span class="sm-icon">▣</span><strong>Passeport congolais</strong> · Orientation du dossier</button>
+          <button type="button" class="sm-item" data-service="visa"><span class="sm-icon">◎</span> Visas Canada, Brésil, Schengen & Chine</button>
+          <button type="button" class="sm-item" data-service="flight"><span class="sm-icon">✈</span> Billets d'avion · Afrique & international</button>
+          <button type="button" class="sm-item passport" data-service="passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Contactez notre équipe</button>
+          <button type="button" class="sm-item" data-service="other"><span class="sm-icon">✦</span> Autres démarches administratives</button>
         </div>
         <div class="sm-group" aria-hidden="true">
           <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Facilitation & accompagnement</span>
@@ -71,6 +86,44 @@
           <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Contactez notre équipe</span>
           <span class="sm-item"><span class="sm-icon">✦</span> Autres démarches administratives</span>
         </div>
+      </div>
+    </section>
+    <section class="service-modal" id="serviceModal" aria-hidden="true">
+      <div class="service-dialog" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+        <button type="button" class="modal-close" aria-label="Fermer">×</button>
+        <h2 id="serviceModalTitle">Votre demande</h2>
+        <p class="modal-intro" id="serviceModalIntro">Remplissez ce formulaire. Votre demande sera préparée dans WhatsApp.</p>
+        <form id="serviceRequestForm">
+          <div class="service-form-grid">
+            <div><label for="reqName">Nom complet *</label><input id="reqName" name="name" autocomplete="name" required></div>
+            <div><label for="reqPhone">Téléphone / WhatsApp *</label><input id="reqPhone" name="phone" type="tel" autocomplete="tel" placeholder="+256..." required></div>
+            <div class="full" id="passportFields" hidden>
+              <label for="passportNeed">Votre démarche *</label><select id="passportNeed" name="passportNeed"><option value="">Choisir</option><option>Première demande de passeport</option><option>Renouvellement de passeport</option><option>Passeport perdu ou volé</option><option>Suivi d'une demande en cours</option><option>Procédure accélérée – demander les conditions</option><option>Autre situation</option></select>
+            </div>
+            <div class="full" id="visaFields" hidden>
+              <label for="visaCountry">Pays / type de visa *</label><select id="visaCountry" name="visaCountry"><option value="">Choisir une destination</option><option>Canada</option><option>Brésil</option><option>Espace Schengen</option><option>Chine</option></select>
+              <label for="visaPurpose" style="margin-top:10px">Motif du voyage</label><select id="visaPurpose" name="visaPurpose"><option>Tourisme</option><option>Études</option><option>Affaires</option><option>Visite familiale</option><option>Autre</option></select>
+            </div>
+            <div id="flightFields" hidden>
+              <label for="flightFrom">Ville de départ *</label><input id="flightFrom" name="flightFrom" placeholder="Ex. Kampala">
+            </div>
+            <div id="flightDestination" hidden>
+              <label for="flightTo">Destination *</label><input id="flightTo" name="flightTo" placeholder="Ville / pays">
+            </div>
+            <div id="flightDate" hidden>
+              <label for="flightWhen">Date souhaitée</label><input id="flightWhen" name="flightWhen" type="date">
+            </div>
+            <div id="flightTrip" hidden>
+              <label for="flightType">Type de trajet</label><select id="flightType" name="flightType"><option>Aller simple</option><option>Aller-retour</option></select>
+            </div>
+            <div class="full" id="otherFields" hidden>
+              <label for="otherNeed">Précisez votre besoin *</label><input id="otherNeed" name="otherNeed" placeholder="Document ou démarche souhaitée">
+            </div>
+            <div class="full"><label for="reqDetails">Informations complémentaires</label><textarea id="reqDetails" name="details" rows="3" placeholder="Ajoutez toute précision utile..."></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-primary modal-submit">Envoyer ma demande sur WhatsApp ↗</button>
+          <small class="modal-note">Vos informations seront transmises au secrétariat MULPS via WhatsApp. Ne joignez pas de numéro de passeport ni de document sensible dans ce formulaire.</small>
+        </form>
       </div>
     </section>
   <main>
