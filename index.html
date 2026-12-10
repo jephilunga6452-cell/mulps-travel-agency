@@ -41,6 +41,38 @@
     </div>
   </header>
 
+    <style>
+      .service-marquee{background:#f3f7fc;border-bottom:1px solid #dce6f2;overflow:hidden;padding:12px 0}
+      .service-marquee .sm-track{display:flex;width:max-content;animation:sm-scroll 48s linear infinite}
+      .service-marquee:hover .sm-track{animation-play-state:paused}
+      .service-marquee .sm-group{display:flex;align-items:center;gap:12px;padding-right:12px}
+      .service-marquee .sm-item{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border-radius:999px;padding:10px 17px;background:#fff;color:#082f70;border:1px solid #dce6f2;font-weight:700;box-shadow:0 3px 12px rgba(8,47,112,.06)}
+      .service-marquee .sm-item.passport{background:#082f70;color:#fff;border-color:#082f70;padding:12px 22px;font-size:1.02rem}
+      .service-marquee .sm-item.passport strong{color:#ffd45a}
+      .service-marquee .sm-item .sm-icon{font-size:1.15em}
+      @keyframes sm-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      @media(prefers-reduced-motion:reduce){.service-marquee .sm-track{animation:none}.service-marquee{overflow-x:auto}}
+    </style>
+    <section class="service-marquee" aria-label="Services de MULPS Travel Agency">
+      <div class="sm-track">
+        <div class="sm-group">
+          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Facilitation & accompagnement</span>
+          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais</strong> · Orientation du dossier</span>
+          <span class="sm-item"><span class="sm-icon">◎</span> Visas Canada, Brésil, Schengen & Chine</span>
+          <span class="sm-item"><span class="sm-icon">✈</span> Billets d'avion · Afrique & international</span>
+          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Contactez notre équipe</span>
+          <span class="sm-item"><span class="sm-icon">✦</span> Autres démarches administratives</span>
+        </div>
+        <div class="sm-group" aria-hidden="true">
+          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Facilitation & accompagnement</span>
+          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais</strong> · Orientation du dossier</span>
+          <span class="sm-item"><span class="sm-icon">◎</span> Visas Canada, Brésil, Schengen & Chine</span>
+          <span class="sm-item"><span class="sm-icon">✈</span> Billets d'avion · Afrique & international</span>
+          <span class="sm-item passport"><span class="sm-icon">▣</span><strong>Passeport congolais à Kampala</strong> · Contactez notre équipe</span>
+          <span class="sm-item"><span class="sm-icon">✦</span> Autres démarches administratives</span>
+        </div>
+      </div>
+    </section>
   <main>
     <style>
       .passport-highlight{background:linear-gradient(120deg,#06265b 0%,#0b438e 65%,#0c5aa8 100%);color:#fff;padding:34px 0;position:relative;overflow:hidden}
