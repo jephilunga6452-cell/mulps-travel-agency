@@ -110,7 +110,7 @@ serviceForm.addEventListener("submit", async event => {
     additionalDetails: data.get("details") || ""
   };
   try {
-    const response = await fetch("/api/requests", {
+    const response = await fetch("https://mulps-admin-portal.onrender.com/api/requests", {
       method: "POST",
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify({
