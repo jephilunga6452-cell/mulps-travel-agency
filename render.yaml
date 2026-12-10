@@ -1,0 +1,26 @@
+databases:
+  - name: mulps-admin-db
+    databaseName: mulps_admin_db
+    user: mulps_admin_db_user
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: 18
+services:
+  - type: web
+    name: mulps-admin-portal
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: preview/bandeau-defilant-services
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mulps-admin-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SETUP_KEY
+        generateValue: true
