@@ -12,23 +12,91 @@ document.querySelectorAll(".main-nav a").forEach(link => {
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 
-document.getElementById("contactForm").addEventListener("submit", (event) => {
+const serviceModal = document.getElementById("serviceModal");
+const serviceForm = document.getElementById("serviceRequestForm");
+const modalTitle = document.getElementById("serviceModalTitle");
+const modalIntro = document.getElementById("serviceModalIntro");
+const fieldGroups = {
+  passport: ["passportFields"],
+  visa: ["visaFields"],
+  flight: ["flightFields", "flightDestination", "flightDate", "flightTrip"],
+  other: ["otherFields"]
+};
+const serviceNames = {
+  passport: "Passeport congolais à Kampala",
+  visa: "Accompagnement visa",
+  flight: "Demande de billet d'avion",
+  other: "Autre démarche administrative"
+};
+let activeService = "passport";
+function openServiceForm(service) {
+  activeService = service;
+  modalTitle.textContent = serviceNames[service];
+  modalIntro.textContent = "Complétez les informations ci-dessous. Votre demande sera préparée pour le secrétariat MULPS TRAVEL AGENCY.";
+  Object.values(fieldGroups).flat().forEach(id => {
+    const group = document.getElementById(id);
+    group.hidden = true;
+    group.querySelectorAll("input,select,textarea").forEach(input => input.required = false);
+  });
+  fieldGroups[service].forEach(id => {
+    const group = document.getElementById(id);
+    group.hidden = false;
+    group.querySelectorAll("input,select,textarea").forEach(input => {
+      input.required = input.id === "passportNeed" || input.id === "visaCountry" || ["flightFrom","flightTo"].includes(input.id) || input.id === "otherNeed";
+    });
+  });
+  serviceModal.classList.add("open");
+  serviceModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("reqName").focus();
+}
+function closeServiceForm() {
+  serviceModal.classList.remove("open");
+  serviceModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+document.querySelectorAll(".sm-item[data-service]").forEach(button => {
+  button.addEventListener("mouseenter", () => openServiceForm(button.dataset.service));
+  button.addEventListener("focus", () => openServiceForm(button.dataset.service));
+  button.addEventListener("click", () => openServiceForm(button.dataset.service));
+});
+serviceModal.querySelector(".modal-close").addEventListener("click", closeServiceForm);
+serviceModal.addEventListener("click", event => { if (event.target === serviceModal) closeServiceForm(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape" && serviceModal.classList.contains("open")) closeServiceForm(); });
+
+serviceForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!serviceForm.reportValidity()) return;
+  const data = new FormData(serviceForm);
+  const details = [
+    "Bonjour MULPS TRAVEL AGENCY,",
+    "Nouvelle demande depuis le site web",
+    "Service : " + serviceNames[activeService],
+    "Nom : " + data.get("name"),
+    "Téléphone : " + data.get("phone"),
+    data.get("passportNeed") ? "Démarche passeport : " + data.get("passportNeed") : "",
+    data.get("visaCountry") ? "Destination visa : " + data.get("visaCountry") : "",
+    data.get("visaPurpose") ? "Motif : " + data.get("visaPurpose") : "",
+    data.get("flightFrom") ? "Départ : " + data.get("flightFrom") : "",
+    data.get("flightTo") ? "Destination : " + data.get("flightTo") : "",
+    data.get("flightWhen") ? "Date souhaitée : " + data.get("flightWhen") : "",
+    data.get("flightType") ? "Trajet : " + data.get("flightType") : "",
+    data.get("otherNeed") ? "Besoin : " + data.get("otherNeed") : "",
+    data.get("details") ? "Informations complémentaires : " + data.get("details") : ""
+  ].filter(Boolean).join("\n");
+  const whatsappUrl = "https://wa.me/256790266167?text=" + encodeURIComponent(details);
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+});
+
+document.getElementById("contactForm").addEventListener("submit", event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
-  const name = form.get("name").trim();
-  const phone = form.get("phone").trim();
-  const subject = form.get("subject");
-  const message = form.get("message").trim();
   const text = [
     "Bonjour MULPS TRAVEL AGENCY,",
-    "",
-    "Nom : " + name,
-    "Téléphone : " + phone,
-    "Service demandé : " + subject,
-    "Message : " + (message || "Je souhaite obtenir plus d'informations."),
-    "",
-    "Merci."
+    "Nom : " + form.get("name").trim(),
+    "Téléphone : " + form.get("phone").trim(),
+    "Service demandé : " + form.get("subject"),
+    "Message : " + (form.get("message").trim() || "Je souhaite obtenir plus d'informations.")
   ].join("\n");
-  const url = "https://wa.me/256790266167?text=" + encodeURIComponent(text);
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.open("https://wa.me/256790266167?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
 });
