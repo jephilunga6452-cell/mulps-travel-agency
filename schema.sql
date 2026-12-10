@@ -31,3 +31,12 @@ CREATE TABLE IF NOT EXISTS internal_messages (
 CREATE INDEX IF NOT EXISTS requests_created_idx ON client_requests(created_at DESC);
 CREATE INDEX IF NOT EXISTS payments_request_idx ON payments(request_id);
 CREATE INDEX IF NOT EXISTS audit_entity_idx ON audit_logs(entity_type,entity_id,created_at DESC);
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+ id BIGSERIAL PRIMARY KEY,
+ user_id BIGINT NOT NULL REFERENCES staff_users(id) ON DELETE CASCADE,
+ token_hash TEXT NOT NULL UNIQUE,
+ expires_at TIMESTAMPTZ NOT NULL,
+ used_at TIMESTAMPTZ,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS password_reset_user_idx ON password_reset_tokens(user_id,created_at DESC);
