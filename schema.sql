@@ -49,7 +49,10 @@ CREATE TABLE IF NOT EXISTS staff_tasks (
  created_by BIGINT NOT NULL REFERENCES staff_users(id),
  status TEXT NOT NULL DEFAULT 'À faire' CHECK(status IN ('À faire','En cours','Terminée')),
  due_date DATE,
+ notify_phone TEXT NOT NULL DEFAULT '',
  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS staff_tasks_assigned_idx ON staff_tasks(assigned_to,status,due_date);
+
+ALTER TABLE staff_tasks ADD COLUMN IF NOT EXISTS notify_phone TEXT NOT NULL DEFAULT '';
