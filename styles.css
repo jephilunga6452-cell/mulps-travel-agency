@@ -349,3 +349,130 @@ h1{font-size:clamp(46px,5.2vw,70px);letter-spacing:-2.9px;line-height:1.04}
  .flight-grid{gap:30px}
  .flight-image img{height:320px}
 }
+
+
+/* Identité visuelle renforcée — bleu royal, or champagne et ivoire */
+:root{
+ --mulps-midnight:#061735;
+ --mulps-navy:#092653;
+ --mulps-blue:#1459ad;
+ --mulps-sky:#eaf3ff;
+ --mulps-gold:#efbd45;
+ --mulps-cream:#fffaf0;
+ --mulps-text:#182b46;
+}
+body{background:#fff;color:var(--mulps-text)}
+.topbar{background:linear-gradient(90deg,#04132d,#0a2b5d);border-bottom:1px solid rgba(239,189,69,.35)}
+.topbar-inner{min-height:37px;align-items:center}
+.topbar-contacts a{padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+.site-header{border-bottom:1px solid #e7edf5;box-shadow:0 8px 28px rgba(5,27,62,.075)}
+.nav-wrap{height:88px}
+.main-nav a:not(.nav-cta){position:relative;padding:12px 0}
+.main-nav a:not(.nav-cta):after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:var(--mulps-gold);transition:right .22s}
+.main-nav a:not(.nav-cta):hover:after{right:0}
+.main-nav .nav-cta{background:linear-gradient(135deg,#0a2858,#1558a7);border:1px solid rgba(239,189,69,.5);border-radius:9px;box-shadow:0 9px 22px rgba(8,39,85,.2)}
+.hero{background:radial-gradient(ellipse at 85% 10%,rgba(255,255,255,.95),transparent 34%),linear-gradient(120deg,#eaf3ff 0%,#f8fbff 52%,#dceaff 100%);padding:78px 0 94px}
+.hero:after{content:"";position:absolute;left:-100px;bottom:-210px;width:360px;height:360px;border:1px solid rgba(20,89,173,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(20,89,173,.025),0 0 0 58px rgba(20,89,173,.02);pointer-events:none}
+.hero .eyebrow{color:#9a6b08;background:#fff8e7;border:1px solid #f3dfad;border-radius:99px;padding:9px 14px;letter-spacing:1.1px}
+.hero h1{color:#071d49;max-width:630px;font-size:clamp(44px,5vw,67px);line-height:1.06}
+.hero h1 em{color:#1459ad}
+.hero-lead{color:#536782;max-width:560px;font-size:16px}
+.hero-actions .btn{min-height:52px;border-radius:10px;padding:15px 21px}
+.hero-passport-cta{background:linear-gradient(135deg,#061b43,#1253a2);box-shadow:0 12px 25px rgba(7,33,77,.2)}
+.btn-gold{background:linear-gradient(135deg,#ffdc80,#e9b13a);color:#172b4a;border:1px solid #e4ad31;box-shadow:0 12px 25px rgba(174,124,22,.17)}
+.hero-image-frame{background:rgba(255,255,255,.85);padding:14px;border:1px solid #d9e5f3;border-radius:24px;box-shadow:0 28px 65px rgba(8,37,78,.17)}
+.hero-image-label{color:#123e78;font-size:11px;letter-spacing:1.3px}
+.hero-photo{border-radius:15px;background:#f1f5fa;border:1px solid #e3eaf3}
+.hero-stamp{background:linear-gradient(145deg,#ffe08a,#eab33c);border:4px solid rgba(255,255,255,.85);box-shadow:0 12px 25px rgba(113,78,8,.22)}
+.floating-card{border:1px solid #e6edf6;border-radius:15px}
+.hero-trust{border-top:1px solid rgba(13,54,105,.1);padding-top:20px;max-width:420px}
+.trust-icon{background:#fff4d5;color:#a6750b;border:1px solid #f0d99d}
+.quick-services{background:#fff;padding:0 0 30px}
+.quick-grid{background:#fff;border:1px solid #e3eaf3;border-radius:17px;box-shadow:0 18px 42px rgba(8,37,78,.09)}
+.quick-item{min-height:94px}
+.quick-item:nth-child(1) .quick-icon{background:#fff3d5;color:#a9780a}
+.quick-item:nth-child(2) .quick-icon{background:#e9f2ff;color:#1459ad}
+.quick-item:nth-child(3) .quick-icon{background:#e9f6f1;color:#19734f}
+.section{padding:92px 0}
+.section-heading{margin-bottom:40px}
+.section-heading h2,.passport-copy h2,.flight-copy h2{color:#092653}
+.section-heading .eyebrow,.flight-copy .eyebrow{color:#a77812}
+.services-section{background:linear-gradient(180deg,#fff 0%,#f5f8fd 100%)}
+.service-card{border:1px solid rgba(8,38,83,.06);box-shadow:0 15px 38px rgba(8,35,76,.075);transition:transform .25s,box-shadow .25s}
+.service-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(8,35,76,.14)}
+.service-blue{background:linear-gradient(145deg,#061a40,#0c3978 75%,#1556a3)}
+.service-gold{background:linear-gradient(145deg,#fffaf0,#ffefc5);border-color:#f1dfb4}
+.service-light{background:linear-gradient(145deg,#f5f9ff,#e7f0fc);border-color:#dce8f7}
+.service-number{font-size:13px;letter-spacing:1px}
+.service-symbol{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.visas-section{background:linear-gradient(180deg,#eef4fc,#f8fafd)}
+.visa-card{border-radius:17px;box-shadow:0 10px 28px rgba(7,31,71,.06)}
+.visa-card:hover{box-shadow:0 20px 42px rgba(7,31,71,.13)}
+.visa-card-body{padding:21px}
+.visa-tag{color:#a77812}
+.visa-card h3{color:#082653}
+.visa-card .text-link{display:inline-flex;align-items:center;gap:5px}
+.passport-highlight{position:relative;background:radial-gradient(circle at 80% 18%,rgba(50,126,216,.38),transparent 32%),linear-gradient(120deg,#051735 0%,#092b61 52%,#104b91 100%);padding:76px 0}
+.passport-highlight:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 64%,rgba(255,255,255,.035) 64% 64.2%,transparent 64.2%);pointer-events:none}
+.passport-highlight .ph-grid{position:relative;gap:65px}
+.passport-highlight .ph-kicker{display:inline-flex;padding:8px 12px;border-radius:99px;background:rgba(255,211,105,.12);border:1px solid rgba(255,211,105,.3);font-size:10px}
+.passport-highlight h2{font-size:clamp(36px,4.3vw,53px);letter-spacing:-1.8px}
+.passport-highlight .ph-copy>p{font-size:15px;line-height:1.85;color:#e0eafa}
+.ph-points{display:grid;gap:13px;margin:25px 0 28px}
+.ph-points li{font-size:14px}
+.ph-points li span{background:linear-gradient(135deg,#ffe18d,#e8b33c);color:#082653;box-shadow:0 5px 14px rgba(0,0,0,.15)}
+.passport-highlight .ph-btn{border-radius:10px;background:linear-gradient(135deg,#ffdf8c,#eab43c);box-shadow:0 12px 28px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s}
+.passport-highlight .ph-btn:hover{transform:translateY(-3px);box-shadow:0 17px 32px rgba(0,0,0,.25)}
+.ph-visual{padding:10px 15px 22px 0}
+.passport-highlight .ph-image{border:5px solid rgba(255,255,255,.16);box-shadow:0 25px 58px rgba(0,0,0,.28)}
+.ph-image-caption{border:1px solid #e7edf5;border-radius:12px}
+.flight-section{background:linear-gradient(120deg,#fffaf0 0%,#f7faff 48%,#eaf3ff 100%);position:relative;overflow:hidden}
+.flight-section:before{content:"✈";position:absolute;right:4%;top:8%;font-size:150px;line-height:1;color:rgba(20,89,173,.045);transform:rotate(-12deg);pointer-events:none}
+.flight-grid{position:relative;gap:65px}
+.flight-copy h2{font-size:clamp(36px,4.1vw,51px);letter-spacing:-1.8px}
+.destination-pills span{border-color:#d9e5f3;background:#fff;box-shadow:0 4px 12px rgba(7,31,71,.04)}
+.flight-copy .btn{border-radius:10px;background:linear-gradient(135deg,#092653,#1459ad);box-shadow:0 12px 24px rgba(8,38,83,.17)}
+.flight-image{padding:13px;background:#fff;border:1px solid #e2eaf4;border-radius:22px;box-shadow:0 22px 52px rgba(8,37,78,.12)}
+.flight-image img{border-radius:13px}
+.agency-story{background:linear-gradient(180deg,#f5f8fd,#fff)}
+.agency-info-card{border-radius:17px;box-shadow:0 13px 34px rgba(8,35,76,.07);border-color:#e0e8f2;transition:transform .2s,box-shadow .2s}
+.agency-info-card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(8,35,76,.11)}
+.contact-band{background:radial-gradient(circle at 88% 10%,rgba(255,255,255,.12),transparent 28%),linear-gradient(100deg,#061735,#0d3c7d 65%,#1559a6);border-top:3px solid #e9b83f}
+.contact-band .btn-white{border-radius:10px;color:#082653;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.contact-section{background:#fff}
+.contact-form{border:1px solid #e0e8f2;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 18px 48px rgba(8,35,76,.08)}
+.contact-form .btn-primary{background:linear-gradient(135deg,#092653,#1459ad);border-radius:9px}
+.contact-card{border-color:#e3eaf3;box-shadow:0 5px 17px rgba(8,35,76,.035)}
+.contact-icon{background:#eaf2ff;color:#1459ad}
+.office-note{background:linear-gradient(135deg,#fff9e9,#fff1cb);border-color:#efdfb8;border-radius:14px}
+.site-footer{background:linear-gradient(145deg,#04132d,#061d43 65%,#092b5b);border-top:3px solid #e9b83f}
+.footer-bottom{border-color:rgba(255,255,255,.13)}
+.whatsapp-float{border:2px solid rgba(255,255,255,.85);box-shadow:0 12px 30px rgba(7,74,47,.3)}
+.btn,.ph-btn,.nav-cta,.text-link{transition:all .22s ease}
+a:focus-visible,button:focus-visible{outline:3px solid #efbd45;outline-offset:3px}
+@media(max-width:760px){
+ .topbar-inner{padding:8px 0}
+ .topbar-contacts a{border:0;padding:0}
+ .nav-wrap{height:74px}
+ .hero{padding:49px 0 72px}
+ .hero h1{font-size:clamp(39px,10vw,51px);letter-spacing:-1.9px}
+ .hero-image-frame{padding:9px;border-radius:18px}
+ .hero-photo{border-radius:12px}
+ .quick-services{padding-bottom:20px}
+ .quick-grid{border-radius:14px}
+ .quick-item{min-height:78px}
+ .section{padding:67px 0}
+ .service-card{border-radius:15px}
+ .passport-highlight{padding:52px 0}
+ .passport-highlight .ph-grid{gap:27px}
+ .passport-highlight h2{font-size:clamp(34px,9vw,42px)}
+ .passport-highlight .ph-image{height:280px!important}
+ .ph-visual{padding:0 6px 18px 0}
+ .ph-image-caption{right:-4px}
+ .flight-section:before{font-size:90px;right:2%;top:4%}
+ .flight-grid{gap:30px}
+ .flight-image{padding:9px;border-radius:17px}
+ .agency-story-grid{grid-template-columns:1fr}
+ .contact-band{padding:31px 0}
+ .footer-main{gap:25px 18px}
+}
