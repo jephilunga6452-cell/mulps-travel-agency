@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id);let currentUser=null,allRequests=[],selected=null;
+const $=id=>document.getElementById(id);let currentUser=null,allRequests=[],selected=null,auditEntries=[];
 async function api(url,opts={}){const r=await fetch("/api"+url,{credentials:"same-origin",headers:{"Content-Type":"application/json",...(opts.headers||{})},...opts});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"Une erreur est survenue.");return d}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmt(d){return d?new Date(d).toLocaleString("fr-FR"):"—"}
@@ -28,7 +28,7 @@ $("financePanel").hidden=false;
 $("financePanel").querySelector("h2").textContent=isDG?"Rapport financier — Direction Générale":"Rapport financier — Secrétariat (lecture seule)";
 $("financePanel").querySelector("p").textContent="Consultation des encaissements enregistrés. Toute modification des paiements reste réservée au Secrétariat via le panneau Paiements.";
 $("staffPanel").hidden=!isDG;
-$("auditPanel").hidden=!isDG;$("financePanel").hidden=false;initSidebarNavigation();
+$("auditPanel").hidden=!isDG;$("securityPanel").hidden=!isDG;$("financePanel").hidden=false;initSidebarNavigation();
 await refresh();startLiveUpdates()}catch(e){if(currentUser){$("loginPanel").hidden=true;$("appPanel").hidden=false;const box=$("dashboardHome");if(box)box.insertAdjacentHTML("afterbegin",'<p class="error">Certaines données n’ont pas pu être chargées : '+esc(e.message)+'. Votre session reste ouverte. Actualisez la page dans un instant.</p>');}else{$("loginError").textContent=e.message;$("loginPanel").hidden=false;$("appPanel").hidden=true;}}}
 function renderDashboard(dg,countStatus,total,paid=0,expected=0){
 const L=String.fromCharCode(60), money=n=>Number(n||0).toLocaleString("fr-FR")+" UGX";
@@ -50,8 +50,8 @@ function startLiveUpdates(){if(window.__mulpsLiveTimer)clearInterval(window.__mu
 async function loadTrash(){const d=await api("/trash");const dg=currentUser.role==="dg";$("trashList").innerHTML=d.requests.length?d.requests.map(x=>'<article><b>'+esc(x.reference)+' · '+esc(x.client_name)+'</b><p>'+esc(x.service)+' · Mis à la corbeille le '+fmt(x.deleted_at)+'</p>'+(dg?'<button type="button" data-restore="'+x.id+'">Restaurer</button> <button type="button" class="secondary" data-purge="'+x.id+'">Supprimer définitivement</button>':'<span class="muted">Consultation uniquement</span>')+'</article>').join(""):'<p class="empty">La corbeille est vide.</p>';document.querySelectorAll("[data-restore]").forEach(b=>b.onclick=async()=>{if(!confirm("Restaurer ce dossier ?"))return;try{await api("/trash/"+b.dataset.restore+"/restore",{method:"PATCH"});await refresh()}catch(e){alert(e.message)}});document.querySelectorAll("[data-purge]").forEach(b=>b.onclick=async()=>{if(!confirm("Suppression définitive et irréversible. Continuer ?"))return;try{await api("/trash/"+b.dataset.purge,{method:"DELETE"});await refresh()}catch(e){alert(e.message)}})}
 async function loadClients(){
  const d=await api("/clients"),clients=d.clients||[],q=($("clientSearch").value||"").toLowerCase();
- $("clientDirectory").innerHTML=clients.filter(c=>(c.client_name+" "+c.phone+" "+c.email).toLowerCase().includes(q)).map((c,i)=>'<button type="button" class="client-entry" data-client-index="'+i+'"><strong>'+esc(c.client_name)+'</strong><span>'+esc(c.phone)+'</span><small>'+c.request_count+' demande(s)</small></button>').join("")||'<p class="empty">Aucun client trouvé.</p>';
- const shown=clients.filter(c=>(c.client_name+" "+c.phone+" "+c.email).toLowerCase().includes(q));
+ const shown=clients.filter(c=>(c.client_name+" "+c.phone+" "+c.email+" "+c.address+" "+(c.services||[]).join(" ")).toLowerCase().includes(q));
+ $("clientDirectory").innerHTML=shown.map((c,i)=>'<button type="button" class="client-entry" data-client-index="'+i+'"><strong>'+esc(c.client_name)+'</strong><span>'+esc(c.phone)+'</span><small>'+c.request_count+' demande(s) · '+Number(c.total_paid||0).toLocaleString("fr-FR")+' UGX encaissés</small><small>Dernière demande : '+fmt(c.last_request)+'</small></button>').join("")||'<p class="empty">Aucun client trouvé.</p>';
  document.querySelectorAll("[data-client-index]").forEach(b=>b.onclick=()=>renderClientProfile(shown[Number(b.dataset.clientIndex)]));
 }
 function renderClientProfile(c){
