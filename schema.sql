@@ -70,3 +70,24 @@ CREATE TABLE IF NOT EXISTS staff_notifications (
 CREATE INDEX IF NOT EXISTS staff_notifications_recipient_idx ON staff_notifications(recipient_id,read_at,created_at DESC);
 
 ALTER TABLE staff_tasks ADD COLUMN IF NOT EXISTS sent_at TIMESTAMPTZ;
+
+CREATE TABLE IF NOT EXISTS task_submissions (
+ id BIGSERIAL PRIMARY KEY,
+ task_id BIGINT NOT NULL UNIQUE REFERENCES staff_tasks(id) ON DELETE CASCADE,
+ submitted_by BIGINT NOT NULL REFERENCES staff_users(id),
+ work_notes TEXT NOT NULL DEFAULT '',
+ review_status TEXT NOT NULL DEFAULT 'Soumise' CHECK(review_status IN ('Soumise','Correction demandée','Validée')),
+ review_note TEXT NOT NULL DEFAULT '',
+ reviewed_by BIGINT REFERENCES staff_users(id),
+ submitted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+ reviewed_at TIMESTAMPTZ
+);
+CREATE TABLE IF NOT EXISTS task_submission_files (
+ id BIGSERIAL PRIMARY KEY,
+ submission_id BIGINT NOT NULL REFERENCES task_submissions(id) ON DELETE CASCADE,
+ file_name TEXT NOT NULL,
+ mime_type TEXT NOT NULL,
+ file_data BYTEA NOT NULL,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+ALTER TABLE staff_tasks ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ;
