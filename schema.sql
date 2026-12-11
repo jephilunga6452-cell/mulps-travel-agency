@@ -56,3 +56,17 @@ CREATE TABLE IF NOT EXISTS staff_tasks (
 CREATE INDEX IF NOT EXISTS staff_tasks_assigned_idx ON staff_tasks(assigned_to,status,due_date);
 
 ALTER TABLE staff_tasks ADD COLUMN IF NOT EXISTS notify_phone TEXT NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS staff_notifications (
+ id BIGSERIAL PRIMARY KEY,
+ recipient_id BIGINT NOT NULL REFERENCES staff_users(id) ON DELETE CASCADE,
+ task_id BIGINT REFERENCES staff_tasks(id) ON DELETE SET NULL,
+ type TEXT NOT NULL,
+ title TEXT NOT NULL,
+ message TEXT NOT NULL,
+ read_at TIMESTAMPTZ,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS staff_notifications_recipient_idx ON staff_notifications(recipient_id,read_at,created_at DESC);
+
+ALTER TABLE staff_tasks ADD COLUMN IF NOT EXISTS sent_at TIMESTAMPTZ;
