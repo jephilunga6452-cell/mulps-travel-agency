@@ -70,3 +70,12 @@
 .task-group-items{padding:0 12px}
 .task-success{padding:11px 14px;border-radius:8px;background:#e8f7ed;color:#176b39;font-weight:800;font-size:13px}
 .task-actions button:disabled{opacity:.6;cursor:wait}
+
+
+.task-work-panel{margin:18px 0;padding:20px;border:1px solid #d6e2ef;border-radius:12px;background:#fff;box-shadow:0 4px 16px rgba(15,39,70,.06)}
+.task-work-panel h3{color:#123765;margin:0 0 8px}
+.task-work-panel label{display:block;margin:14px 0;font-weight:700}
+.task-work-panel textarea,.task-work-panel input{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #cbd5e1;border-radius:8px}
+.task-work-panel a{display:inline-block;margin:6px 0;color:#174f91;text-decoration:underline}
+.task-work-panel .danger{background:#9d2626;color:#fff;border:0;border-radius:8px;padding:10px 14px}
+.task-work-panel .secondary{background:#e9eef5;color:#183b63;border:0;border-radius:8px;padding:10px 14px}
