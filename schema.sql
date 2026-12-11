@@ -40,3 +40,16 @@ CREATE TABLE IF NOT EXISTS password_reset_tokens (
  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS password_reset_user_idx ON password_reset_tokens(user_id,created_at DESC);
+
+CREATE TABLE IF NOT EXISTS staff_tasks (
+ id BIGSERIAL PRIMARY KEY,
+ title TEXT NOT NULL,
+ description TEXT NOT NULL DEFAULT '',
+ assigned_to BIGINT NOT NULL REFERENCES staff_users(id),
+ created_by BIGINT NOT NULL REFERENCES staff_users(id),
+ status TEXT NOT NULL DEFAULT 'À faire' CHECK(status IN ('À faire','En cours','Terminée')),
+ due_date DATE,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+ updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS staff_tasks_assigned_idx ON staff_tasks(assigned_to,status,due_date);
