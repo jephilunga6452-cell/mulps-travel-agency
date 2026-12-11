@@ -45,8 +45,8 @@
       <nav class="main-nav" id="main-navigation" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#services">Nos services</a>
-        <a href="#visas">Visas</a>
-        <a href="#passeports">Passeports & documents</a>
+        <a href="#demande" data-service="visa">Visas</a>
+        <a href="#demande" data-service="passport">Passeports & documents</a>
         <a href="#billets">Billets d'avion</a>
         <a href="#contact" class="nav-cta" data-service="other">Faire une demande</a>
       </nav>
@@ -65,7 +65,7 @@
       .service-marquee .sm-item:focus-visible{outline:3px solid #f6bd18;outline-offset:3px}
       @keyframes sm-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
       .service-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,19,45,.68);pointer-events:none}
-      .service-modal.open{display:flex}
+      .service-modal.open{display:flex;pointer-events:auto}
       .service-dialog{position:relative;width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.28);pointer-events:auto}
       .service-dialog h2{color:#082f70;margin:0 38px 6px 0;font-size:1.65rem}
       .service-dialog .modal-intro{color:#65748b;margin:0 0 20px}
