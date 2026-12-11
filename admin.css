@@ -484,3 +484,6 @@ body{background:linear-gradient(135deg,#e9eef5 0%,#f1f4f8 48%,#e7edf5 100%)}
 @media(prefers-reduced-motion:no-preference){
  .admin-sidebar>a:not(.sidebar-brand){scroll-margin-top:100px}
 }
+
+/* Notifications globales visibles depuis l’en-tête */
+.notification-top-button{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid rgba(255,255,255,.38);border-radius:10px;background:linear-gradient(135deg,#f7c94a,#dca51b);color:#132f55;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.16);cursor:pointer}.notification-top-button:hover{filter:brightness(1.06);transform:translateY(-1px)}.notification-top-button span{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:20px;background:#102d53;color:#fff;font-size:12px}.notification-type{display:inline-block;margin:0 0 7px;padding:4px 8px;border-radius:5px;background:#e7edf5;color:#29486e;font-size:10px;font-weight:900;letter-spacing:.6px}.notification-unread .notification-type{background:#f7e5a8;color:#6c4a00}
