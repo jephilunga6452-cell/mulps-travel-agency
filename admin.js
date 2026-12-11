@@ -91,10 +91,21 @@ $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent
 $("logout").onclick=async()=>{await api("/logout",{method:"POST"});location.reload()};$("search").oninput=renderRows;
 $("paymentForm").onsubmit=async e=>{e.preventDefault();try{await api("/payments",{method:"POST",body:JSON.stringify({requestId:$("paymentRequestId").value,expectedAmount:$("expectedAmount").value,paidAmount:$("paidAmount").value,method:$("paymentMethod").value,reference:$("paymentReference").value})});$("paymentFeedback").textContent="Paiement enregistré et historisé.";await refresh();if(selected)openCase(selected.id)}catch(e){showError("paymentFeedback",e)}};
 $("staffForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("/staff",{method:"POST",body:JSON.stringify({email:$("staffEmail").value,password:$("staffPassword").value})});$("staffFeedback").textContent=(d.reactivated?"Compte réactivé pour ":"Compte créé pour ")+d.user.email+". Le mot de passe choisi est enregistré de façon sécurisée.";$("staffEmail").value="";$("staffPassword").value="";await loadStaff()}catch(e){showError("staffFeedback",e)}};
-async function loadStaff(){const d=await api("/staff");$("staffList").innerHTML=d.users.map(u=>'<p>'+esc(u.email)+' · '+esc(u.role)+' · '+(u.active?"Actif":"Désactivé")+(u.role==="secretariat"?' <button type="button" class="secondary" data-delete-staff="'+u.id+'">Supprimer définitivement</button>':"")+'</p>').join("");document.querySelectorAll("[data-delete-staff]").forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteStaff;if(!confirm("Supprimer définitivement ce compte Secrétariat et ses messages/journaux associés ? Cette action est irréversible."))return;try{const d=await api("/staff/"+id,{method:"DELETE"});$("staffFeedback").textContent=d.message;await loadStaff();await loadAudit()}catch(e){showError("staffFeedback",e)}})}
+async function loadStaff(){
+ const d=await api("/staff");
+ $("staffList").innerHTML=d.users.map(u=>'<p>'+esc(u.email)+' · '+esc(u.role)+' · '+(u.active?"Actif":"Désactivé")+(u.role==="secretariat"&&u.active?' <button type="button" class="secondary" data-delete-staff="'+u.id+'">Désactiver le compte</button>':"")+'</p>').join("");
+ document.querySelectorAll("[data-delete-staff]").forEach(b=>b.onclick=async()=>{const id=b.dataset.deleteStaff;if(!confirm("Désactiver ce compte ? Les dossiers, messages et journaux seront conservés. Vous pourrez le réactiver en recréant le compte avec le même e-mail."))return;try{const d=await api("/staff/"+id,{method:"DELETE"});$("staffFeedback").textContent=d.message;await loadStaff();await loadAudit();}catch(e){showError("staffFeedback",e);}});
+}
+
 $("messageForm").onsubmit=async e=>{e.preventDefault();try{await api("/internal-messages",{method:"POST",body:JSON.stringify({message:$("internalMessage").value,reference:$("messageRef").value})});$("internalMessage").value="";await loadMessages()}catch(e){alert(e.message)}};
 async function loadMessages(){const d=await api("/internal-messages");$("messages").innerHTML=d.messages.map(m=>'<article><b>'+esc(m.sender_email||"Personnel")+'</b><small>'+fmt(m.created_at)+'</small><p>'+esc(m.message)+'</p></article>').join("")}
-async function loadAudit(){const d=await api("/audit");$("auditList").innerHTML=d.logs.map(x=>'<p><b>'+esc(x.actor_email||"système")+'</b> · '+esc(x.action)+' '+esc(x.entity_type)+' #'+esc(x.entity_id)+' · '+fmt(x.created_at)+(x.reason?" · Motif : "+esc(x.reason):"")+'</p>').join("")}
+function renderAudit(){
+ const q=($("auditSearch").value||"").toLowerCase();
+ const rows=auditEntries.filter(x=>([x.actor_email,x.action,x.entity_type,x.entity_id,x.reason,JSON.stringify(x.old_value||{}),JSON.stringify(x.new_value||{})].join(" ")).toLowerCase().includes(q));
+ $("auditList").innerHTML=rows.length?rows.map(x=>'<article class="audit-entry"><div><b>'+esc(x.actor_email||"Compte désactivé / système")+'</b><span>'+esc(x.action)+' · '+esc(x.entity_type)+' #'+esc(x.entity_id??"—")+'</span><small>'+fmt(x.created_at)+(x.reason?' · Motif : '+esc(x.reason):"")+'</small></div><details><summary>Voir les détails</summary><pre>'+esc(JSON.stringify({avant:x.old_value,après:x.new_value},null,2))+'</pre></details></article>').join(""):'<p class="empty">Aucune opération ne correspond à cette recherche.</p>';
+}
+async function loadAudit(){const d=await api("/audit");auditEntries=d.logs||[];renderAudit();}
+$("auditSearch").oninput=renderAudit;
 // Uniformise les retours visuels de tous les formulaires d'administration.
 function enhanceSubmitFeedback(){
  document.querySelectorAll("form").forEach(form=>{
