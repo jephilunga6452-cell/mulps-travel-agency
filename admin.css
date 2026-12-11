@@ -280,3 +280,62 @@ button:disabled{filter:grayscale(.25);box-shadow:none!important}
 @media(max-width:640px){
  .table-wrap button,.task-actions button,.notification-actions button,.notification-tools button{min-height:40px}
 }
+
+
+/* === Refonte de l'espace administration MULPS === */
+#appPanel{
+ display:grid;grid-template-columns:248px minmax(0,1fr);gap:0 26px;
+ align-items:start;max-width:1600px;margin:0 auto
+}
+#appPanel>.admin-sidebar{grid-column:1;grid-row:1 / span 30;position:sticky;top:88px;align-self:start;
+ min-height:calc(100vh - 112px);padding:25px 16px 18px;border-radius:18px;
+ background:linear-gradient(165deg,#071d3c 0%,#0b3268 58%,#12477e 100%);
+ box-shadow:0 16px 38px rgba(5,25,54,.22);color:#fff;display:flex;flex-direction:column;gap:7px}
+.admin-sidebar .sidebar-brand{display:block;padding:5px 10px 24px;color:#fff;text-decoration:none;font-size:19px;font-weight:950;letter-spacing:.04em}
+.admin-sidebar .sidebar-brand span{display:block;margin-top:4px;color:#e5bd58;font-size:9px;letter-spacing:.2em}
+.admin-sidebar .sidebar-caption{margin:8px 10px;color:#9eb4d1;font-size:9px;font-weight:900;letter-spacing:.18em}
+.admin-sidebar>a:not(.sidebar-brand){display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;border-radius:10px;color:#dce8f7;text-decoration:none;font-size:12px;font-weight:700;transition:background .16s,border-color .16s,color .16s}
+.admin-sidebar>a:not(.sidebar-brand):hover,.admin-sidebar>a:not(.sidebar-brand):focus-visible{background:rgba(255,255,255,.12);border-color:rgba(226,180,60,.42);color:#fff;outline:none}
+.admin-sidebar>a:not(.sidebar-brand)>:first-child{color:#e5bd58;font-size:17px}
+.admin-sidebar .sidebar-footer{margin-top:auto;padding:22px 10px 5px;border-top:1px solid rgba(255,255,255,.14);color:#d9e5f4;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.8}
+.admin-sidebar .sidebar-footer small{color:#e5bd58;font-weight:500;letter-spacing:.03em}
+#appPanel>.workspace-banner,#appPanel>.dashboard-home,#appPanel>.panel,#appPanel>.stats,#appPanel>.grid{grid-column:2;min-width:0}
+#appPanel>.workspace-banner{margin:0 0 18px;min-height:155px}
+#appPanel>.dashboard-home{margin:0 0 18px}
+#appPanel>.panel{background:linear-gradient(145deg,#fff 0%,#fbfcfe 100%);border:1px solid #dfe6ef;box-shadow:0 9px 26px rgba(18,43,76,.065)}
+#appPanel>.stats{margin:0 0 12px}
+#appPanel>.stats article{background:linear-gradient(145deg,#fff 0%,#f5f8fc 100%);border:1px solid #dfe7f0}
+#appPanel .panel-head{border-bottom:1px solid #e9eef4}
+#appPanel .panel h2{color:#0b3268}
+#appPanel .eyebrow{color:#bd8d25}
+body{background:#edf1f6}
+.top{background:#071d3c;color:#fff;border-bottom:3px solid #d9aa32;box-shadow:0 5px 18px rgba(5,25,54,.16)}
+.top .brand{color:#fff}
+.top .brand span{color:#e5bd58}
+.top .top a:last-child,.top>div>a{color:#f0d58c}
+.top .secure{background:#153f69;color:#f5d77f;border-color:#31557d}
+#loginPanel,#forgotPanel,#resetPanel{background:linear-gradient(145deg,#fff,#f2f5f9);border-top:4px solid #d9aa32;box-shadow:0 18px 45px rgba(7,29,60,.12)}
+#appPanel .workspace-banner{background:linear-gradient(115deg,#071d3c 0%,#0b3268 65%,#1556a3 100%);border:1px solid #1c4b7d;border-bottom:4px solid #d9aa32}
+#appPanel .workspace-banner .eyebrow{color:#e7c36b}
+#appPanel .dash-total{background:linear-gradient(145deg,#0b3268,#071d3c);border:1px solid rgba(226,180,60,.55)}
+#appPanel .dash-card{background:#fff;border-color:#e0e7f0;box-shadow:0 4px 14px rgba(18,43,76,.035)}
+#appPanel .quick-links a{background:#f3f6fa;border-color:#dfe7f0}
+#appPanel .quick-links a:hover{background:#e8eff8;border-color:#c8a14a}
+#appPanel .workflow-grid>div{background:#f3f6fa;border-bottom-color:#d9aa32}
+#appPanel .notification-unread{background:#eef7f0;border-color:#a6cfb0}
+#appPanel .table-wrap{background:#fff;border-color:#e1e7ef}
+#appPanel th{background:#eaf0f7;color:#536983}
+#appPanel tbody tr:nth-child(even){background:#fafbfd}
+#appPanel .client-entry{background:#f4f7fb}
+#appPanel .client-entry:hover{background:#eaf1fa}
+@media(max-width:1050px){
+ #appPanel{grid-template-columns:205px minmax(0,1fr);gap:0 16px}
+ .admin-sidebar{padding:20px 11px!important}
+}
+@media(max-width:760px){
+ #appPanel{display:flex;flex-direction:column;gap:12px}
+ #appPanel>.admin-sidebar{position:relative;top:auto;min-height:0;width:100%;padding:13px!important;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:7px;border-radius:12px}
+ .admin-sidebar .sidebar-brand,.admin-sidebar .sidebar-caption,.admin-sidebar .sidebar-footer{display:none}
+ .admin-sidebar>a:not(.sidebar-brand){flex:0 0 auto;padding:10px 12px;white-space:nowrap;font-size:11px}
+ #appPanel>.workspace-banner,#appPanel>.dashboard-home,#appPanel>.panel,#appPanel>.stats,#appPanel>.grid{width:100%;margin-top:0}
+}
