@@ -487,3 +487,45 @@ body{background:linear-gradient(135deg,#e9eef5 0%,#f1f4f8 48%,#e7edf5 100%)}
 
 /* Notifications globales visibles depuis l’en-tête */
 .notification-top-button{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid rgba(255,255,255,.38);border-radius:10px;background:linear-gradient(135deg,#f7c94a,#dca51b);color:#132f55;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.16);cursor:pointer}.notification-top-button:hover{filter:brightness(1.06);transform:translateY(-1px)}.notification-top-button span{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:20px;background:#102d53;color:#fff;font-size:12px}.notification-type{display:inline-block;margin:0 0 7px;padding:4px 8px;border-radius:5px;background:#e7edf5;color:#29486e;font-size:10px;font-weight:900;letter-spacing:.6px}.notification-unread .notification-type{background:#f7e5a8;color:#6c4a00}
+
+
+/* === Contrôle financier, dépenses et sauvegardes MULPS === */
+.finance-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0 22px}
+.finance-summary article{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid #d7e1ed;border-radius:13px;background:linear-gradient(145deg,#f9fbfd,#eaf0f7);box-shadow:0 6px 16px rgba(9,35,68,.05)}
+.finance-summary small{font-size:10px;font-weight:850;letter-spacing:.06em;color:#6d7e94}
+.finance-summary strong{font-size:clamp(16px,2vw,23px);color:#0b3268;overflow-wrap:anywhere}
+.finance-month-row{display:grid;grid-template-columns:100px repeat(3,minmax(0,1fr));align-items:center;gap:12px;padding:12px 14px;margin:8px 0;border:1px solid #dce4ee;border-radius:10px;background:#f5f8fc;font-size:11px;color:#52657d}
+.finance-month-row strong{color:#0b3268}
+.expense-management{margin-top:24px;padding:20px;border:1px solid #d7e1ed;border-radius:15px;background:linear-gradient(145deg,#f7f9fc,#eaf0f7)}
+.expense-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px;border:1px solid #dce4ee;border-radius:12px;background:#fff}
+.expense-form label,.backup-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:800;color:#405875}
+.expense-form input,.expense-form select,.backup-form input{width:100%;min-width:0;padding:10px 11px;border:1px solid #cbd7e5;border-radius:8px;background:#fbfcfe;color:#183454;font:inherit}
+.expense-form input:focus,.expense-form select:focus,.backup-form input:focus{outline:2px solid rgba(43,105,168,.22);border-color:#6f98c7}
+.expense-actions{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.expense-list{display:grid;gap:8px;margin:12px 0}
+.expense-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:13px 14px;border:1px solid #dce4ee;border-radius:10px;background:#f7f9fc}
+.expense-row>div:first-child{display:flex;flex-direction:column;gap:5px;min-width:0}
+.expense-row b{color:#17395f;font-size:12px}
+.expense-row small{color:#75849a;font-size:10px;overflow-wrap:anywhere}
+.expense-row>strong{color:#0b3268;white-space:nowrap;font-size:13px}
+.expense-row-actions{display:flex;gap:7px;flex-wrap:wrap}
+.expense-voided{opacity:.68;background:#f0f1f3}
+.security-warning{margin:16px 0;padding:16px 18px;border:1px solid #e0c47b;border-left:4px solid #c79528;border-radius:10px;background:#fff7e5;color:#6d531d}
+.security-warning strong{font-size:13px}
+.security-warning p{margin:7px 0 0;font-size:11px;line-height:1.6}
+.backup-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:17px;border:1px solid #dce4ee;border-radius:12px;background:#f6f8fb}
+.backup-form label{min-width:240px;flex:1}
+.backup-form p{flex-basis:100%;margin:0}
+.security-checklist{margin-top:20px;padding:17px;border:1px solid #dce4ee;border-radius:12px;background:#f5f8fc}
+.security-checklist h3{margin-top:0;color:#0b3268}
+.security-checklist li{margin:8px 0;color:#50637b;font-size:11px}
+.audit-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;padding:13px 15px;margin:8px 0;border:1px solid #dbe3ed;border-radius:10px;background:#f7f9fc}
+.audit-entry>div:first-child{display:flex;flex-direction:column;gap:5px;min-width:0}
+.audit-entry b{font-size:11px;color:#17395f}
+.audit-entry span{font-size:11px;color:#455d79}
+.audit-entry small{font-size:10px;color:#7c899a;line-height:1.5}
+.audit-entry details{font-size:10px;color:#45617f}
+.audit-entry summary{cursor:pointer;font-weight:800}
+.audit-entry pre{max-width:min(55vw,650px);max-height:260px;overflow:auto;padding:10px;border-radius:7px;background:#e9eff6;color:#253d5b;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px){.expense-form{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-month-row{grid-template-columns:1fr 1fr}.audit-entry{grid-template-columns:1fr}.audit-entry pre{max-width:100%}}
+@media(max-width:560px){.expense-form{grid-template-columns:1fr}.expense-row{grid-template-columns:1fr}.expense-row-actions{grid-column:1}.finance-month-row{grid-template-columns:1fr}.backup-form{align-items:stretch}.backup-form button{width:100%}}
