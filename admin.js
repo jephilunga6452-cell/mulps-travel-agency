@@ -145,7 +145,7 @@ $("backupForm").onsubmit=async e=>{
  try{
   const r=await fetch("/api/backup/export",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});
   if(!r.ok){let d={};try{d=await r.json()}catch{}throw new Error(d.error||"Export impossible.");}
-  const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mulps-backup-"+new Date().toISOString().slice(0,10)+".enc";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mulps-backup-"+new Date().toISOString().slice(0,10)+".enc";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   $("backupPassword").value="";feedback.textContent="✓ Sauvegarde téléchargée. Conservez-la dans un espace privé, distinct du serveur.";await loadAudit();
  }catch(err){feedback.textContent="Échec de la sauvegarde : "+err.message;}
  finally{button.disabled=false;button.textContent="Télécharger une sauvegarde chiffrée (.enc)";}
