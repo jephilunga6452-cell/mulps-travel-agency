@@ -367,3 +367,48 @@ body{background:#edf1f6}
 .dg-workspace .dash-finance .finance-kpi:nth-child(2){border-left:4px solid #d5a936}
 @media(max-width:900px){.dash-finance{grid-template-columns:1fr 1fr}.dash-finance>a{grid-column:1/-1;min-height:44px}}
 @media(max-width:650px){.dash-finance{grid-template-columns:1fr}.dash-finance>a{grid-column:auto}.dashboard-visuals{grid-template-columns:1fr}.chart-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Tableau de bord stratégique DG */
+.exec-dashboard{margin-top:18px;padding:22px;border:1px solid #dce4ef;border-radius:18px;background:linear-gradient(145deg,#f8fafc,#eef3f9);box-shadow:0 12px 30px rgba(8,31,61,.07)}
+.exec-heading,.exec-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.exec-heading>div>span,.exec-card-head>div>span{font-size:9px;font-weight:900;letter-spacing:.15em;color:#a47c25}
+.exec-heading h3{margin:5px 0;color:#102f59;font-size:20px}
+.exec-heading p{margin:0;color:#6d7d91;font-size:11px}
+.exec-live{padding:7px 10px;border:1px solid #e4d5aa;border-radius:20px;background:#fffaf0;color:#8c6a20;font-size:8px;font-weight:900;letter-spacing:.1em}
+.exec-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}
+.exec-kpis article{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid #e0e6ef;border-radius:13px;background:#fff}
+.exec-kpis small{font-size:9px;font-weight:900;letter-spacing:.1em;color:#7a8798}
+.exec-kpis strong{font-size:clamp(20px,2.5vw,28px);color:#102f59;letter-spacing:-.04em;overflow-wrap:anywhere}
+.exec-kpis span{font-size:10px;color:#78879a}
+.exec-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.exec-card{min-width:0;padding:18px;border:1px solid #e0e6ef;border-radius:14px;background:#fff}
+.exec-card h4{margin:4px 0 0;color:#16365f;font-size:14px}
+.exec-card-head>small{color:#8591a1;font-size:9px}
+.exec-revenue-chart{height:170px;display:flex;align-items:flex-end;gap:9px;padding:14px 4px 0;border-bottom:1px solid #e8edf3}
+.exec-month{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}
+.exec-month-bar{position:relative;width:min(100%,38px);min-height:5px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#dcb95e,#17477e)}
+.exec-month-bar span{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);font-size:8px;font-weight:800;color:#344b68;white-space:nowrap;opacity:0}
+.exec-month:hover .exec-month-bar span{opacity:1}
+.exec-month small{font-size:9px;color:#7b899a;white-space:nowrap}
+.exec-note{margin:12px 0 0;color:#8491a1;font-size:9px;line-height:1.5}
+.exec-service{margin:15px 0}
+.exec-service>div{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:10px;color:#52657c}
+.exec-service>div b{color:#14365f}
+.exec-service>i,.exec-staff-track{display:block;height:7px;overflow:hidden;border-radius:20px;background:#edf1f6}
+.exec-service>i>span,.exec-staff-track>i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#17477e,#d9b653)}
+.exec-team{margin-top:12px}
+.exec-staff-row{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(200px,2fr) minmax(90px,.8fr) 70px;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf0f4}
+.exec-staff-name{display:flex;flex-direction:column;gap:4px;min-width:0}
+.exec-staff-name b{font-size:10px;color:#203d62;overflow-wrap:anywhere}
+.exec-staff-name small,.exec-staff-rate{font-size:9px;color:#8793a2}
+.exec-staff-stats{display:flex;gap:12px;flex-wrap:wrap}
+.exec-staff-stats span{font-size:9px;color:#738197;white-space:nowrap}
+.exec-staff-stats b{color:#183c67}
+.exec-staff-track{height:6px}
+.exec-staff-rate{text-align:right}
+.exec-caution{margin-top:12px;padding:15px 17px;border-left:3px solid #c99e3d;border-radius:9px;background:#fff8e9}
+.exec-caution b{font-size:11px;color:#74551b}
+.exec-caution p{margin:5px 0 0;color:#766b56;font-size:10px;line-height:1.55}
+@media(max-width:850px){.exec-grid{grid-template-columns:1fr}.exec-staff-row{grid-template-columns:1fr 1fr}.exec-staff-track{grid-column:1/2}.exec-staff-rate{grid-column:2/3}}
+@media(max-width:560px){.exec-dashboard{padding:14px}.exec-kpis{grid-template-columns:1fr}.exec-heading{flex-direction:column}.exec-staff-row{grid-template-columns:1fr}.exec-staff-track,.exec-staff-rate{grid-column:auto}.exec-staff-stats{gap:8px}.exec-revenue-chart{gap:5px}}
