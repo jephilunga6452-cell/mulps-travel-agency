@@ -111,3 +111,9 @@
 .client-history article{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #e8edf3;font-size:12px}
 .client-history article b{color:#123765}.client-history article small{color:#78879a}.client-history article button{margin-left:auto}
 @media(max-width:650px){.client-profile-grid{grid-template-columns:1fr}.client-profile-head{align-items:flex-start;flex-direction:column}}
+
+
+.case-documents{margin:18px 0;padding:16px;border:1px solid #dbe5ef;border-radius:10px;background:#f8fafd}
+.case-documents h3{margin:0 0 12px;color:#123765}
+.document-list p{padding:8px 0;border-top:1px solid #e5ebf2;font-size:12px}
+.document-list a{color:#164d88;text-decoration:underline;font-weight:700}
