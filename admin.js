@@ -65,36 +65,34 @@ if(passwordToggle){passwordToggle.onclick=()=>{const field=$("loginPassword"),sh
 async function loadTasks(){
  const d=await api("/tasks"),dg=currentUser.role==="dg",tasks=d.tasks||[];
  $("taskForm").hidden=!dg;
- if(dg){
-  const staff=await api("/staff");
-  $("taskAssignee").innerHTML=staff.users.filter(u=>u.role==="secretariat"&&u.active).map((u,i)=>'<option value="'+u.id+'">Secrétaire '+(i+1)+' · '+esc(u.email)+'</option>').join("");
- }
- const groups=[["À faire",tasks.filter(t=>t.status==="À faire")],["En cours",tasks.filter(t=>t.status==="En cours")],["Terminées",tasks.filter(t=>t.status==="Terminée")]];
- const card=t=>'<article class="task-card"><div class="task-main"><b>'+esc(t.title)+'</b><p>'+esc(t.description||"")+'</p><small>Attribuée à '+esc(t.assigned_email||"")+' · Envoyée le '+fmt(t.sent_at||t.created_at)+(t.due_date?' · Échéance : '+esc(String(t.due_date).slice(0,10)):"")+'</small></div><div class="task-actions"><span class="task-status">'+esc(t.status)+'</span>'+(!dg&&t.status!=="Terminée"?'<button type="button" class="primary" data-task-complete="'+t.id+'">'+(t.status==="À faire"?"Commencer / terminer":"Terminer la tâche")+'</button>':"")+(dg&&t.notify_phone?'<a class="primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+encodeURIComponent(t.notify_phone)+'?text='+encodeURIComponent("Bonjour, une nouvelle tâche vous est attribuée par la Direction Générale de MULPS TRAVEL AGENCY.\n\nTâche : "+t.title+"\nInstructions : "+(t.description||"Aucune instruction supplémentaire.")+"\nÉchéance : "+(t.due_date?String(t.due_date).slice(0,10):"Non précisée")+"\n\nConsultez votre espace : https://mulps-admin-portal.onrender.com/admin.html")+'">Notifier sur WhatsApp ↗</a>':"")+'</div></article>';
+ if(dg){const staff=await api("/staff");$("taskAssignee").innerHTML=staff.users.filter(u=>u.role==="secretariat"&&u.active).map((u,i)=>'<option value="'+u.id+'">Secrétaire '+(i+1)+' · '+esc(u.email)+'</option>').join("");}
+ const groups=[["À faire",tasks.filter(t=>t.status==="À faire")],["En cours",tasks.filter(t=>t.status==="En cours")],["Soumises / à vérifier",tasks.filter(t=>t.status==="Terminée")]];
+ const card=t=>'<article class="task-card"><div class="task-main"><b>'+esc(t.title)+'</b><p>'+esc(t.description||"")+'</p><small>'+esc(t.assigned_email||"")+' · '+(t.sent_at?"Envoyée":"Enregistrée")+'</small></div><div class="task-actions"><span class="task-status">'+esc(t.status)+'</span><button type="button" class="primary" data-task-work="'+t.id+'">'+(dg?"Consulter le travail":"Ouvrir la tâche")+'</button>'+(dg&&t.notify_phone?'<a class="primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+encodeURIComponent(t.notify_phone)+'?text='+encodeURIComponent("Bonjour, nouvelle tâche MULPS TRAVEL AGENCY : "+t.title+"\nInstructions : "+(t.description||"")+"\nConsultez votre espace : https://mulps-admin-portal.onrender.com/admin.html")+'">Envoyer sur WhatsApp ↗</a>':"")+'</div></article>';
  $("taskList").innerHTML=groups.map((g,i)=>'<details class="task-group" '+(i<2?'open':'')+'><summary>'+g[0]+' <span>'+g[1].length+'</span></summary><div class="task-group-items">'+(g[1].length?g[1].map(card).join(""):'<p class="empty">Aucune tâche dans cette rubrique.</p>')+'</div></details>').join("");
- document.querySelectorAll("[data-task-complete]").forEach(b=>b.onclick=async()=>{
-  const id=b.dataset.taskComplete;
-  const task=tasks.find(t=>String(t.id)===String(id));
-  const next=task&&task.status==="À faire"?"En cours":"Terminée";
-  try{
-   const result=await api("/tasks/"+id,{method:"PATCH",body:JSON.stringify({status:next})});
-   $("taskFeedback").textContent=next==="Terminée"?(result.emailSent?"Tâche terminée. Notification envoyée à la DG et e-mail transmis.":"Tâche terminée. La DG a reçu une notification dans son espace."):"Tâche déplacée dans la rubrique « En cours ».";
-   await loadTasks();await loadNotifications();
-  }catch(e){$("taskFeedback").textContent=e.message}
- });
+ document.querySelectorAll("[data-task-work]").forEach(b=>b.onclick=()=>openTaskWork(b.dataset.taskWork,dg));
+}
+async function openTaskWork(id,dg){
+ const panel=$("taskWorkPanel");panel.hidden=false;$("taskWorkTitle").textContent="Chargement de la tâche…";$("taskWorkBody").innerHTML="";
+ try{
+  const task=(await api("/tasks")).tasks.find(t=>String(t.id)===String(id));if(!task)throw Error("Tâche introuvable.");
+  const data=await api("/tasks/"+id+"/submission"),sub=data.submission,files=data.files||[];
+  $("taskWorkTitle").textContent=task.title;$("taskWorkInfo").textContent=task.description||"Aucune instruction supplémentaire.";
+  if(dg){
+   $("taskWorkBody").innerHTML=sub?'<h4>Compte rendu du secrétaire</h4><p>'+esc(sub.work_notes||"")+'</p><p><b>État :</b> '+esc(sub.review_status)+'</p><div>'+files.map(f=>'<p><a target="_blank" href="/api/task-files/'+f.id+'">'+esc(f.file_name)+'</a> · '+Math.ceil(f.size/1024)+' Ko</p>').join("")+'</div>'+(sub.review_status!=="Validée"?'<label>Commentaire / corrections<textarea id="taskReviewNote" rows="3"></textarea></label><button class="primary" id="taskApprove">Valider le travail</button> <button class="secondary" id="taskReturn">Demander une correction</button>': '<p class="task-success">Travail validé par la DG.</p><button class="danger" id="taskArchive">Supprimer / archiver cette tâche</button>'):'<p class="empty">Le secrétaire n’a pas encore soumis son travail.</p>';
+   const approve=async decision=>{const note=$("taskReviewNote")?.value||"";await api("/tasks/"+id+"/review",{method:"PATCH",body:JSON.stringify({decision,note})});$("taskFeedback").textContent=decision==="Validée"?"Travail validé.":"Correction demandée au secrétaire.";await loadTasks();await loadNotifications();await openTaskWork(id,true);};
+   if($("taskApprove"))$("taskApprove").onclick=()=>approve("Validée");if($("taskReturn"))$("taskReturn").onclick=()=>approve("Correction demandée");
+   if($("taskArchive"))$("taskArchive").onclick=async()=>{if(!confirm("Archiver cette tâche validée ?"))return;await api("/tasks/"+id,{method:"DELETE"});panel.hidden=true;await loadTasks();};
+  }else{
+   $("taskWorkBody").innerHTML='<p><b>État de votre remise :</b> '+esc(sub?sub.review_status:"Travail à réaliser")+'</p>'+(sub&&sub.review_status==="Validée"?'<p class="task-success">La DG a validé votre travail.</p>': '<label>Compte rendu / travail réalisé<textarea id="taskWorkNotes" rows="6" placeholder="Décrivez le travail effectué…">'+esc(sub?sub.work_notes:"")+'</textarea></label><label>Joindre des fichiers (PDF, photos, documents — 5 maximum, 4 Mo chacun)<input id="taskWorkFiles" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx"></label><button class="primary" id="taskSubmitWork">Soumettre le travail à la DG</button>')+(sub&&sub.review_note?'<p><b>Retour de la DG :</b> '+esc(sub.review_note)+'</p>':"");
+   if($("taskSubmitWork"))$("taskSubmitWork").onclick=async()=>{try{const input=$("taskWorkFiles"),files=await Promise.all(Array.from(input.files||[]).map(file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:r.result});r.onerror=reject;r.readAsDataURL(file);})));if(files.length>5)throw Error("Maximum 5 fichiers.");await api("/tasks/"+id+"/submit",{method:"POST",body:JSON.stringify({workNotes:$("taskWorkNotes").value,files})});$("taskFeedback").textContent="Travail soumis à la DG pour vérification.";await loadTasks();await loadNotifications();await openTaskWork(id,false);}catch(e){$("taskFeedback").textContent=e.message;}};
+  }
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(e){$("taskWorkBody").textContent=e.message;}
 }
 $("taskForm").onsubmit=async e=>{
- e.preventDefault();
- const submit=$("taskForm").querySelector('button[type="submit"],button:not([type])');
- if(submit){submit.disabled=true;submit.textContent="Envoi en cours…"}
- try{
-  const d=await api("/tasks",{method:"POST",body:JSON.stringify({title:$("taskTitle").value,description:$("taskDescription").value,assignedTo:$("taskAssignee").value,dueDate:$("taskDueDate").value||null,notifyPhone:$("taskNotifyPhone").value})});
-  $("taskForm").reset();
-  $("taskFeedback").textContent=d.emailSent?"✓ Tâche envoyée au secrétaire sélectionné. Notification créée dans son espace et e-mail transmis.":"✓ Tâche envoyée au secrétaire sélectionné. Notification créée dans son espace. E-mail non confirmé.";
-  $("taskFeedback").className="task-success";
-  await loadTasks();await loadNotifications();
- }catch(e){$("taskFeedback").textContent="Envoi non confirmé : "+e.message;$("taskFeedback").className="error"}
- finally{if(submit){submit.disabled=false;submit.textContent="Envoyer la tâche au secrétaire sélectionné"}}
+ e.preventDefault();const submit=$("taskForm").querySelector("button");
+ if(submit){submit.disabled=true;submit.textContent="Envoi en cours…";}
+ try{const d=await api("/tasks",{method:"POST",body:JSON.stringify({title:$("taskTitle").value,description:$("taskDescription").value,assignedTo:$("taskAssignee").value,dueDate:$("taskDueDate").value||null,notifyPhone:$("taskNotifyPhone").value})});$("taskForm").reset();$("taskFeedback").textContent=d.emailSent?"✓ Tâche envoyée. Notification et e-mail transmis.":"✓ Tâche envoyée au secrétaire choisi. Notification créée dans son espace."; $("taskFeedback").className="task-success";await loadTasks();await loadNotifications();}catch(e){$("taskFeedback").textContent="Envoi non confirmé : "+e.message;}finally{if(submit){submit.disabled=false;submit.textContent="Envoyer la tâche au secrétaire sélectionné";}}
 };
 async function loadFinance(){try{const d=await api("/finance");const fmtMoney=n=>Number(n||0).toLocaleString("fr-FR")+" UGX";const t=d.totals||{};const months=d.monthly||[];const methods=d.methods||[];$("financeReport").innerHTML='<div class="finance-summary"><article><small>Total encaissé</small><strong>'+fmtMoney(t.total_collected)+'</strong></article><article><small>Montant attendu enregistré</small><strong>'+fmtMoney(t.total_expected)+'</strong></article><article><small>Opérations</small><strong>'+Number(t.payment_count||0)+'</strong></article></div><h3>Encaissements des six derniers mois</h3><div class="finance-months">'+(months.length?months.map(x=>'<div><span>'+esc(x.month)+'</span><strong>'+fmtMoney(x.collected)+'</strong></div>').join(""):'<p>Aucun encaissement sur la période.</p>')+'</div><h3>Répartition par mode de paiement</h3><div class="finance-methods">'+(methods.length?methods.map(x=>'<div><span>'+esc(x.method)+' · '+x.count+' opération(s)</span><strong>'+fmtMoney(x.collected)+'</strong></div>').join(""):'<p>Aucun paiement enregistré.</p>')+'</div><p class="muted">Ces chiffres reflètent les paiements saisis dans le portail, et non une confirmation bancaire indépendante.</p>'}catch(e){$("financeReport").innerHTML='<p class="error">Le rapport financier est momentanément indisponible : '+esc(e.message)+'. Votre connexion reste active.</p>';}}
 
