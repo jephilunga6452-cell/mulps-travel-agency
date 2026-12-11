@@ -470,3 +470,17 @@ body{background:linear-gradient(135deg,#e9eef5 0%,#f1f4f8 48%,#e7edf5 100%)}
 @media(max-width:760px){
  #appPanel>.panel{box-shadow:0 6px 18px rgba(9,35,68,.06)}
 }
+
+
+/* Navigation latérale : repères visuels et accessibilité */
+.admin-sidebar>a[aria-current="page"]{
+ background:linear-gradient(100deg,rgba(229,189,88,.2),rgba(255,255,255,.08));
+ border-color:rgba(229,189,88,.58);
+ color:#fff;
+ box-shadow:inset 3px 0 0 #e5bd58;
+}
+.admin-sidebar>a[aria-current="page"]> :first-child{color:#f3d47f}
+.admin-sidebar>a:focus-visible{outline:2px solid #f3d47f;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ .admin-sidebar>a:not(.sidebar-brand){scroll-margin-top:100px}
+}
