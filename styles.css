@@ -107,3 +107,16 @@ h1 em,h2 em{font-style:normal;color:var(--blue)}
  .whatsapp-float{right:13px;bottom:13px;padding:12px 16px}.whatsapp-float span{display:none}
 }
 @media(max-width:390px){h1{font-size:39px}.visa-grid{grid-template-columns:1fr}.visa-card>img{height:200px}.hero-actions .btn{width:100%}.footer-main{grid-template-columns:1fr}}
+
+
+/* Formulaires publics : consentement, confirmation et états accessibles */
+.privacy-consent{display:flex;align-items:flex-start;gap:10px;margin:14px 0;padding:13px 14px;border:1px solid #dbe4ef;border-radius:11px;background:#f6f9fd;color:#435873;font-size:12px;line-height:1.55}
+.privacy-consent input{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:#0b438e}
+.privacy-consent a{color:#0b4c98;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.form-feedback{margin:14px 0;padding:13px 15px;border:1px solid #a9d9c1;border-left:4px solid #16834f;border-radius:10px;background:#effaf4;color:#145b3a;font-size:13px;line-height:1.55}
+.feedback-whatsapp{display:inline-block;margin:8px 0 0;color:#087b49;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+.form-feedback[hidden]{display:none}
+.form-submit:disabled,.modal-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.service-dialog .privacy-consent{grid-column:1/-1}
+.contact-form .privacy-consent{margin-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.service-marquee .sm-track{animation:none!important}}
