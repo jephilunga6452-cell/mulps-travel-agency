@@ -35,9 +35,7 @@ const serviceNames = {
 };
 let activeService = "passport";
 let lastServiceTrigger = null;
-let closeHoverTimer;
 function openServiceForm(service) {
-  window.clearTimeout(closeHoverTimer);
   activeService = service;
   lastServiceTrigger = document.activeElement;
   modalTitle.textContent = serviceNames[service];
@@ -68,15 +66,9 @@ function closeServiceForm() {
   document.body.style.overflow = "";
   if (lastServiceTrigger && typeof lastServiceTrigger.focus === "function") lastServiceTrigger.focus();
 }
-function scheduleHoverClose() {
-  window.clearTimeout(closeHoverTimer);
-  closeHoverTimer = window.setTimeout(closeServiceForm, 180);
-}
 document.querySelectorAll(".sm-item[data-service]").forEach(button => {
   button.addEventListener("click", () => openServiceForm(button.dataset.service));
 });
-serviceDialog.addEventListener("mouseenter", () => window.clearTimeout(closeHoverTimer));
-serviceDialog.addEventListener("mouseleave", closeServiceForm);
 serviceModal.querySelector(".modal-close").addEventListener("click", closeServiceForm);
 serviceModal.addEventListener("click", event => {
   if (event.target === serviceModal) closeServiceForm();
