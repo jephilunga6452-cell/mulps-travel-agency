@@ -412,3 +412,61 @@ body{background:#edf1f6}
 .exec-caution p{margin:5px 0 0;color:#766b56;font-size:10px;line-height:1.55}
 @media(max-width:850px){.exec-grid{grid-template-columns:1fr}.exec-staff-row{grid-template-columns:1fr 1fr}.exec-staff-track{grid-column:1/2}.exec-staff-rate{grid-column:2/3}}
 @media(max-width:560px){.exec-dashboard{padding:14px}.exec-kpis{grid-template-columns:1fr}.exec-heading{flex-direction:column}.exec-staff-row{grid-template-columns:1fr}.exec-staff-track,.exec-staff-rate{grid-column:auto}.exec-staff-stats{gap:8px}.exec-revenue-chart{gap:5px}}
+
+
+/* === MULPS · finition visuelle moins blanche et plus premium === */
+:root{
+ --mulps-panel:#f4f7fb;
+ --mulps-panel-soft:#edf2f8;
+ --mulps-border:#d5dfeb;
+ --mulps-ink:#132e50;
+}
+body{background:linear-gradient(135deg,#e9eef5 0%,#f1f4f8 48%,#e7edf5 100%)}
+#appPanel>.panel{
+ background:linear-gradient(145deg,#f8fafd 0%,#eef3f9 100%);
+ border-color:var(--mulps-border);
+ box-shadow:0 10px 28px rgba(9,35,68,.075),inset 0 1px 0 rgba(255,255,255,.8);
+}
+#appPanel>.stats article{
+ background:linear-gradient(145deg,#f9fbfd 0%,#edf2f8 100%);
+ border-color:#d7e1ed;
+ box-shadow:0 7px 20px rgba(9,35,68,.06);
+}
+#appPanel .dash-card,#appPanel .exec-card,#appPanel .finance-summary article{
+ background:linear-gradient(145deg,#f9fbfd 0%,#edf2f8 100%);
+ border-color:#d9e2ed;
+}
+#appPanel .dashboard-home,#appPanel .exec-dashboard{
+ background:linear-gradient(135deg,#eaf0f7 0%,#f5f7fa 52%,#e9eff6 100%);
+ border-color:#d4dfeb;
+}
+#appPanel .workflow-grid>div,#appPanel .quick-links a,
+#appPanel .client-entry,#appPanel .case-documents,
+#appPanel .task-group summary{
+ background:linear-gradient(145deg,#f1f5fa,#e8eef6);
+ border-color:#d5dfeb;
+}
+#appPanel .table-wrap{background:#f8fafd;border-color:#d6e0eb}
+#appPanel th{background:#e5ecf5;color:#405875}
+#appPanel tbody tr:nth-child(odd){background:#f8fafd}
+#appPanel tbody tr:nth-child(even){background:#edf2f8}
+#appPanel tbody tr:hover{background:#e4edf8}
+#appPanel .client-profile,#appPanel .task-work-panel,
+#appPanel .task-card,#appPanel .notification-item{
+ background:linear-gradient(145deg,#fbfcfe,#f0f4f9);
+ border-color:#d8e2ed;
+}
+#appPanel .panel-head{border-color:#dce4ee}
+#appPanel .panel input,#appPanel .panel select,#appPanel .panel textarea{
+ background:#fff;border-color:#cbd7e5;
+}
+#appPanel .panel input:focus,#appPanel .panel select:focus,#appPanel .panel textarea:focus{
+ background:#fff;border-color:#6f98c7;
+}
+#appPanel .primary{background:linear-gradient(135deg,#1a5596 0%,#082b59 100%)}
+#appPanel .secondary{background:linear-gradient(135deg,#fff4d2 0%,#e4bd60 100%);color:#183454;border-color:#d2a947}
+#appPanel .status{border:1px solid #d5dfeb;background:#e7edf5;color:#344d6b}
+#appPanel .notification-unread{background:linear-gradient(135deg,#e7f4eb,#dceee2);border-color:#a8cdb2}
+@media(max-width:760px){
+ #appPanel>.panel{box-shadow:0 6px 18px rgba(9,35,68,.06)}
+}
