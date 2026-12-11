@@ -129,6 +129,28 @@ else start();
 const passwordToggle=$("toggleLoginPassword");
 if(passwordToggle){passwordToggle.onclick=()=>{const field=$("loginPassword"),show=field.type==="password";field.type=show?"text":"password";passwordToggle.classList.toggle("is-visible",show);passwordToggle.setAttribute("aria-pressed",String(show));passwordToggle.setAttribute("aria-label",show?"Masquer le mot de passe":"Afficher le mot de passe");passwordToggle.title=show?"Masquer le mot de passe":"Afficher le mot de passe";};}
 
+$("backupForm").onsubmit=async e=>{
+ e.preventDefault();const button=$("backupButton"),feedback=$("backupFeedback"),password=$("backupPassword").value;
+ button.disabled=true;button.textContent="Préparation de la sauvegarde…";feedback.textContent="Vérification du mot de passe DG et création de l’archive…";
+ try{
+  const r=await fetch("/api/backup/export",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});
+  if(!r.ok){let d={};try{d=await r.json()}catch{}throw new Error(d.error||"Export impossible.");}
+  const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mulps-backup-"+new Date().toISOString().slice(0,10)+".json.gz";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  $("backupPassword").value="";feedback.textContent="✓ Sauvegarde téléchargée. Conservez-la dans un espace privé, distinct du serveur.";await loadAudit();
+ }catch(err){feedback.textContent="Échec de la sauvegarde : "+err.message;}
+ finally{button.disabled=false;button.textContent="Télécharger une sauvegarde complète (.json.gz)";}
+};
+$("expenseForm").onsubmit=async e=>{
+ e.preventDefault();const id=$("expenseId").value,payload={category:$("expenseCategory").value,description:$("expenseDescription").value.trim(),amount:$("expenseAmount").value,expenseDate:$("expenseDate").value,paymentMethod:$("expenseMethod").value,reference:$("expenseReference").value.trim()};
+ if(id)payload.reason=$("expenseReason").value.trim();
+ try{const d=await api(id?"/expenses/"+id:"/expenses",{method:id?"PATCH":"POST",body:JSON.stringify(payload)});$("expenseFeedback").textContent=d.message;resetExpenseForm();await loadFinance();await loadAudit();}
+ catch(err){$("expenseFeedback").textContent=err.message;}
+};
+function resetExpenseForm(){
+ $("expenseForm").reset();$("expenseId").value="";$("expenseDate").value=new Date().toISOString().slice(0,10);$("expenseReasonWrap").hidden=true;$("expenseReason").required=false;$("expenseSubmit").textContent="Enregistrer la dépense";$("expenseCancelEdit").hidden=true;
+}
+$("expenseCancelEdit").onclick=()=>resetExpenseForm();
+resetExpenseForm();
 async function loadTasks(){
  const d=await api("/tasks"),dg=currentUser.role==="dg",tasks=d.tasks||[];
  $("taskForm").hidden=false;
