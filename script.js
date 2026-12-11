@@ -60,7 +60,6 @@ function openServiceForm(service) {
   window.setTimeout(() => document.getElementById("reqName").focus(), 0);
 }
 function closeServiceForm() {
-  window.clearTimeout(closeHoverTimer);
   serviceModal.classList.remove("open");
   serviceModal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
@@ -68,6 +67,13 @@ function closeServiceForm() {
 }
 document.querySelectorAll(".sm-item[data-service]").forEach(button => {
   button.addEventListener("click", () => openServiceForm(button.dataset.service));
+});
+
+document.querySelectorAll("[data-service]").forEach(trigger => {
+  trigger.addEventListener("click", event => {
+    event.preventDefault();
+    openServiceForm(trigger.dataset.service);
+  });
 });
 serviceModal.querySelector(".modal-close").addEventListener("click", closeServiceForm);
 serviceModal.addEventListener("click", event => {
