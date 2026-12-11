@@ -43,10 +43,12 @@ const serviceNames = {
   other: "Autre démarche administrative"
 };
 let activeService = "passport";
+let lastServiceTrigger = null;
 let closeHoverTimer;
 function openServiceForm(service) {
   window.clearTimeout(closeHoverTimer);
   activeService = service;
+  lastServiceTrigger = document.activeElement;
   modalTitle.textContent = serviceNames[service];
   modalIntro.textContent = "Complétez les informations ci-dessous. Votre demande sera préparée pour le secrétariat MULPS TRAVEL AGENCY.";
   Object.values(fieldGroups).flat().forEach(id => {
@@ -66,36 +68,96 @@ function openServiceForm(service) {
   serviceModal.classList.add("open");
   serviceModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  window.setTimeout(() => document.getElementById("reqName").focus(), 0);
 }
 function closeServiceForm() {
   window.clearTimeout(closeHoverTimer);
   serviceModal.classList.remove("open");
   serviceModal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  if (lastServiceTrigger && typeof lastServiceTrigger.focus === "function") lastServiceTrigger.focus();
 }
 function scheduleHoverClose() {
   window.clearTimeout(closeHoverTimer);
   closeHoverTimer = window.setTimeout(closeServiceForm, 180);
 }
 document.querySelectorAll(".sm-item[data-service]").forEach(button => {
-  button.addEventListener("mouseenter", () => openServiceForm(button.dataset.service));
-  button.addEventListener("mouseleave", scheduleHoverClose);
-  button.addEventListener("focus", () => openServiceForm(button.dataset.service));
   button.addEventListener("click", () => openServiceForm(button.dataset.service));
 });
 serviceDialog.addEventListener("mouseenter", () => window.clearTimeout(closeHoverTimer));
 serviceDialog.addEventListener("mouseleave", closeServiceForm);
 serviceModal.querySelector(".modal-close").addEventListener("click", closeServiceForm);
+serviceModal.addEventListener("click", event => {
+  if (event.target === serviceModal) closeServiceForm();
+});
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && serviceModal.classList.contains("open")) closeServiceForm();
 });
+
+const PUBLIC_REQUEST_ENDPOINT = "https://mulps-admin-portal.onrender.com/api/requests";
+function setFormFeedback(element, message, whatsappText = "") {
+  element.hidden = false;
+  element.replaceChildren();
+  const text = document.createElement("span");
+  text.textContent = message;
+  element.appendChild(text);
+  if (whatsappText) {
+    const link = document.createElement("a");
+    link.href = "https://wa.me/256790266167?text=" + encodeURIComponent(whatsappText);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "feedback-whatsapp";
+    link.textContent = " Continuer sur WhatsApp";
+    element.appendChild(link);
+  }
+}
+async function savePublicRequest(payload) {
+  const response = await fetch(PUBLIC_REQUEST_ENDPOINT, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(payload)
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Votre demande n’a pas pu être enregistrée.");
+  return result;
+}
+function requestWhatsappMessage(reference, name, phone, service, details) {
+  const lines = [
+    "Bonjour MULPS TRAVEL AGENCY,",
+    "Je viens d’envoyer une demande depuis le site officiel.",
+    "Référence : " + reference,
+    "Service : " + service,
+    "Nom : " + name,
+    "Téléphone : " + phone,
+    ...Object.entries(details || {}).filter(([key, value]) => value && key !== "source").map(([key, value]) => key + " : " + value)
+  ];
+  return lines.join("\n");
+}
+function localToday() {
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  return now.toISOString().slice(0, 10);
+}
+departureDateInput.min = localToday();
+function syncReturnDateField() {
+  const isRoundTrip = tripTypeSelect.value === "Aller-retour";
+  returnDateGroup.hidden = !isRoundTrip;
+  returnDateInput.required = isRoundTrip;
+  returnDateInput.min = departureDateInput.value || localToday();
+  if (!isRoundTrip) returnDateInput.value = "";
+  if (isRoundTrip && returnDateInput.value && returnDateInput.value < returnDateInput.min) returnDateInput.value = "";
+}
+tripTypeSelect.addEventListener("change", syncReturnDateField);
+departureDateInput.addEventListener("change", syncReturnDateField);
 
 serviceForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!serviceForm.reportValidity()) return;
   const submitButton = serviceForm.querySelector('[type="submit"]');
+  const feedback = document.getElementById("serviceRequestFeedback");
   submitButton.disabled = true;
-  submitButton.textContent = "Envoi en cours...";
+  submitButton.textContent = "Enregistrement en cours…";
+  feedback.hidden = true;
   const data = new FormData(serviceForm);
   const detailFields = {
     passportNeed: data.get("passportNeed") || "",
@@ -107,60 +169,54 @@ serviceForm.addEventListener("submit", async event => {
     flightType: data.get("flightType") || "",
     flightReturnWhen: data.get("flightReturnWhen") || "",
     otherNeed: data.get("otherNeed") || "",
-    additionalDetails: data.get("details") || ""
+    additionalDetails: data.get("details") || "",
+    source: "Site officiel"
   };
   try {
-    const response = await fetch("https://mulps-admin-portal.onrender.com/api/requests", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({
-        name: data.get("name"),
-        phone: data.get("phone"),
-        service: serviceNames[activeService],
-        details: detailFields
-      })
+    const result = await savePublicRequest({
+      name: data.get("name"),
+      phone: data.get("phone"),
+      service: serviceNames[activeService],
+      details: detailFields
     });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Envoi impossible.");
-    const whatsappText = [
-      "Bonjour MULPS TRAVEL AGENCY,",
-      "Nouvelle demande enregistrée sur le site.",
-      "Référence : " + result.reference,
-      "Service : " + serviceNames[activeService],
-      "Nom : " + data.get("name"),
-      "Téléphone : " + data.get("phone"),
-      detailFields.passportNeed ? "Démarche passeport : " + detailFields.passportNeed : "",
-      detailFields.visaCountry ? "Destination visa : " + detailFields.visaCountry : "",
-      detailFields.visaPurpose ? "Motif : " + detailFields.visaPurpose : "",
-      detailFields.flightFrom ? "Départ : " + detailFields.flightFrom : "",
-      detailFields.flightTo ? "Destination : " + detailFields.flightTo : "",
-      detailFields.flightWhen ? "Date de départ : " + detailFields.flightWhen : "",
-      detailFields.flightType ? "Trajet : " + detailFields.flightType : "",
-      detailFields.flightReturnWhen ? "Date de retour : " + detailFields.flightReturnWhen : "",
-      detailFields.otherNeed ? "Besoin : " + detailFields.otherNeed : "",
-      detailFields.additionalDetails ? "Précisions : " + detailFields.additionalDetails : ""
-    ].filter(Boolean).join("\n");
-    alert("Merci ! Votre demande " + result.reference + " a bien été reçue par MULPS TRAVEL AGENCY. Notre Secrétariat va l’examiner et prendra contact avec vous.");
-    closeServiceForm();
+    const message = requestWhatsappMessage(result.reference, data.get("name"), data.get("phone"), serviceNames[activeService], detailFields);
+    setFormFeedback(feedback, "Demande " + result.reference + " enregistrée. Notre Secrétariat va l’examiner et vous contacter.", message);
     serviceForm.reset();
-    window.open("https://wa.me/256790266167?text=" + encodeURIComponent(whatsappText), "_blank", "noopener,noreferrer");
+    syncReturnDateField();
   } catch (error) {
-    alert(error.message || "Votre demande n'a pas pu être enregistrée. Veuillez réessayer ou contacter notre Secrétariat.");
+    setFormFeedback(feedback, error.message || "Enregistrement impossible. Réessayez ou contactez directement notre Secrétariat.");
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Envoyer ma demande";
   }
 });
 
-document.getElementById("contactForm").addEventListener("submit", event => {
+document.getElementById("contactForm").addEventListener("submit", async event => {
   event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const text = [
-    "Bonjour MULPS TRAVEL AGENCY,",
-    "Nom : " + form.get("name").trim(),
-    "Téléphone : " + form.get("phone").trim(),
-    "Service demandé : " + form.get("subject"),
-    "Message : " + (form.get("message").trim() || "Je souhaite obtenir plus d'informations.")
-  ].join("\n");
-  window.open("https://wa.me/256790266167?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+  const formElement = event.currentTarget;
+  if (!formElement.reportValidity()) return;
+  const submitButton = formElement.querySelector('[type="submit"]');
+  const feedback = document.getElementById("contactFeedback");
+  const form = new FormData(formElement);
+  const name = String(form.get("name") || "").trim();
+  const phone = String(form.get("phone") || "").trim();
+  const service = String(form.get("subject") || "").trim();
+  const details = {
+    message: String(form.get("message") || "").trim(),
+    source: "Formulaire de contact du site officiel"
+  };
+  submitButton.disabled = true;
+  submitButton.textContent = "Enregistrement en cours…";
+  feedback.hidden = true;
+  try {
+    const result = await savePublicRequest({name, phone, service, details});
+    const message = requestWhatsappMessage(result.reference, name, phone, service, details);
+    setFormFeedback(feedback, "Merci. Votre demande " + result.reference + " a été enregistrée et transmise à notre Secrétariat.", message);
+    formElement.reset();
+  } catch (error) {
+    setFormFeedback(feedback, error.message || "Enregistrement impossible. Veuillez réessayer ou nous contacter par téléphone.");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Envoyer ma demande";
+  }
 });
