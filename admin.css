@@ -117,3 +117,98 @@
 .case-documents h3{margin:0 0 12px;color:#123765}
 .document-list p{padding:8px 0;border-top:1px solid #e5ebf2;font-size:12px}
 .document-list a{color:#164d88;text-decoration:underline;font-weight:700}
+
+
+/* === MULPS Admin · interface professionnelle === */
+:root{
+ --navy:#092b5b;--blue:#1556a3;--gold:#d9aa32;--ink:#172b45;
+ --muted:#718096;--line:#e3eaf2;--surface:#ffffff;--canvas:#f3f6fa;
+ --shadow:0 8px 26px rgba(15,39,70,.055);
+}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.005em}
+.top{position:sticky;top:0;z-index:30;min-height:70px;padding-top:14px;padding-bottom:14px;background:rgba(255,255,255,.96);box-shadow:0 2px 14px rgba(12,36,67,.045);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;letter-spacing:.025em}
+.brand span{font-size:10px;letter-spacing:.12em}
+.secure{background:#edf5ef;color:#287247;border:1px solid #dceee1}
+.wrap{max-width:1440px;padding:32px clamp(16px,3vw,42px)}
+.intro{padding:8px 0 12px}
+.intro h1{font-size:clamp(30px,3vw,40px);letter-spacing:-.035em}
+.eyebrow{letter-spacing:.16em;font-size:10px}
+.panel,.stats article{border:1px solid #e5ebf2;border-radius:15px;padding:23px;box-shadow:var(--shadow);margin:14px 0}
+.panel h2{font-size:17px;letter-spacing:-.015em}
+.panel-head{padding-bottom:14px;border-bottom:1px solid #edf1f5;margin-bottom:14px}
+.panel-head h2{margin-bottom:4px}
+.panel form label{font-size:12px;color:#40536d}
+.panel input,.panel select,.panel textarea,.task-work-panel textarea,.task-work-panel input{
+ min-height:42px;border:1px solid #d8e1ec;border-radius:9px;background:#fbfcfe;
+ transition:border-color .16s,box-shadow .16s,background .16s
+}
+.panel input:focus,.panel select:focus,.panel textarea:focus,.task-work-panel textarea:focus,.task-work-panel input:focus{
+ outline:none;border-color:#6e98c8;background:#fff;box-shadow:0 0 0 3px rgba(21,86,163,.10)
+}
+.primary,.secondary,.table-wrap button,.task-actions button,.task-work-panel button{
+ min-height:39px;border-radius:9px;transition:transform .15s,box-shadow .15s,background .15s
+}
+.primary{background:linear-gradient(135deg,#0a2f66,#1556a3);box-shadow:0 4px 10px rgba(9,43,91,.13)}
+.primary:hover{background:#174f91;box-shadow:0 6px 14px rgba(9,43,91,.18);transform:translateY(-1px)}
+.secondary{background:#edf3fa;color:#194b83}
+.secondary:hover{background:#e1ebf7}
+button:disabled{opacity:.6;cursor:wait;transform:none!important}
+.stats{gap:15px}
+.stats article{position:relative;overflow:hidden;padding:21px;margin:8px 0}
+.stats article:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--gold)}
+.stats strong{font-size:29px;letter-spacing:-.035em}
+.table-wrap{border:1px solid #e8edf3;border-radius:11px}
+table{font-size:12px}
+th{background:#f7f9fc;color:#738198;letter-spacing:.08em;font-size:9px}
+th,td{padding:14px 12px;border-top:1px solid #edf1f5}
+tbody tr:hover{background:#f8fafd}
+td button{border-radius:7px;padding:8px 11px}
+.status{font-weight:700;padding:6px 10px}
+.grid.two{gap:18px}
+.detail-row{padding:13px 0}
+.workspace-banner{position:relative;overflow:hidden;padding:28px 32px;border-radius:17px;box-shadow:0 12px 30px rgba(8,47,112,.12)}
+.workspace-banner:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-70px;top:-135px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.workspace-banner>*{position:relative;z-index:1}
+.account-box{gap:10px}
+.account-box .secondary{font-size:12px}
+.dashboard-home{border-radius:17px;padding:26px;box-shadow:var(--shadow)}
+.dash-card{border-radius:13px;padding:19px}
+.quick-links a{border-radius:10px;transition:all .15s}
+.quick-links a:hover{border-color:#b9cce2;background:#eef4fb;transform:translateY(-1px)}
+.workflow-grid>div{border-radius:10px}
+.notifications-panel{border-left:3px solid var(--gold)}
+.notification-item,.task-card,.client-entry,.client-profile,.case-documents,.task-work-panel{border-radius:12px}
+.client-entry{background:#fbfcfe;padding:15px;transition:all .15s}
+.client-entry:hover{transform:translateY(-1px);box-shadow:0 5px 15px rgba(15,39,70,.06)}
+.auth-panel{max-width:480px;margin:42px auto;padding:30px}
+.auth-panel h2{font-size:21px}
+.auth-panel .primary{width:100%;margin:10px 0}
+.password-toggle{min-height:36px}
+.flight-official-links{border-radius:13px}
+.finance-summary article{border-radius:12px}
+.audit-list{padding-right:5px}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(21,86,163,.28);outline-offset:2px}
+@media(max-width:900px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wrap{padding:24px 18px}
+}
+@media(max-width:640px){
+ .top{padding:13px 16px}
+ .top>div{gap:10px}
+ .wrap{padding:18px 12px}
+ .panel,.stats article{padding:17px;border-radius:12px}
+ .workspace-banner{padding:21px;border-radius:13px}
+ .account-box{gap:8px}
+ .stats{gap:9px}
+ .stats strong{font-size:24px}
+ .dashboard-home{padding:16px}
+ .dashboard-heading{align-items:flex-start;flex-direction:column}
+ .panel-head{gap:10px}
+ th,td{padding:11px 9px}
+ .auth-panel{margin:20px auto;padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
