@@ -131,11 +131,11 @@ if(passwordToggle){passwordToggle.onclick=()=>{const field=$("loginPassword"),sh
 
 $("backupForm").onsubmit=async e=>{
  e.preventDefault();const button=$("backupButton"),feedback=$("backupFeedback"),password=$("backupPassword").value;
- button.disabled=true;button.textContent="Préparation de la sauvegarde…";feedback.textContent="Vérification du mot de passe DG et création de l’archive…";
+ button.disabled=true;button.textContent="Préparation de la sauvegarde…";feedback.textContent="Vérification du mot de passe DG et création de l’archive chiffrée…";
  try{
   const r=await fetch("/api/backup/export",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});
   if(!r.ok){let d={};try{d=await r.json()}catch{}throw new Error(d.error||"Export impossible.");}
-  const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mulps-backup-"+new Date().toISOString().slice(0,10)+".json.gz";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mulps-backup-"+new Date().toISOString().slice(0,10)+".enc";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   $("backupPassword").value="";feedback.textContent="✓ Sauvegarde téléchargée. Conservez-la dans un espace privé, distinct du serveur.";await loadAudit();
  }catch(err){feedback.textContent="Échec de la sauvegarde : "+err.message;}
  finally{button.disabled=false;button.textContent="Télécharger une sauvegarde complète (.json.gz)";}
