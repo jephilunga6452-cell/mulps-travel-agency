@@ -90,3 +90,9 @@
 .notification-item .primary{background:#173d70;color:#fff}
 .notification-item .secondary{background:#e8edf4;color:#183b63}
 @media(max-width:640px){.notification-actions{width:100%}.notification-actions button{flex:1}}
+
+
+.task-submission-confirmed{margin:16px 0;padding:18px;border:1px solid #78bd8b;border-left:6px solid #21834a;border-radius:10px;background:#eaf8ef;color:#155d32}
+.task-submission-confirmed strong{display:block;font-size:15px;font-weight:900;letter-spacing:.02em}
+.task-submission-confirmed p{margin:8px 0}
+.task-submission-confirmed small{color:#386c4a}
