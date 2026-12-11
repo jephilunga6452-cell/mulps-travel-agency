@@ -4,12 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="MULPS TRAVEL AGENCY à Kampala : billets d'avion, accompagnement pour les visas Canada, Brésil, Schengen et Chine, passeports et documents administratifs congolais.">
-  <meta name="theme-color" content="#07377e">
+  <meta name="theme-color" content="#082f70">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="MULPS TRAVEL AGENCY">
+  <meta property="og:title" content="MULPS TRAVEL AGENCY | Follow Your Dreams">
+  <meta property="og:description" content="Billets d’avion, accompagnement visa et démarches de passeport congolais à Kampala. Contactez MULPS TRAVEL AGENCY.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MULPS TRAVEL AGENCY | Follow Your Dreams">
+  <meta name="twitter:description" content="Votre partenaire voyage à Kampala : billets d’avion, visas et documents administratifs.">
   <title>MULPS TRAVEL AGENCY | Follow Your Dreams</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TravelAgency","name":"MULPS TRAVEL AGENCY","slogan":"Follow Your Dreams","address":{"@type":"PostalAddress","streetAddress":"AGRO PLAZZA, LEVEL 5, Opposite Cooper Complex","addressLocality":"Kampala","addressCountry":"UG"},"telephone":["+256769019634","+256790266167"],"areaServed":"Uganda","description":"Agence de voyage à Kampala proposant des billets d’avion, un accompagnement pour les visas et des services de facilitation de passeports et documents administratifs."}
+  </script>
 </head>
 <body>
   <div class="topbar">
@@ -27,10 +39,10 @@
       <a class="brand" href="#accueil" aria-label="MULPS Travel Agency - Accueil">
         <img src="assets/logo-mulps.jpeg" alt="Logo MULPS Travel Agency">
       </a>
-      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="main-navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <nav class="main-nav" aria-label="Navigation principale">
+      <nav class="main-nav" id="main-navigation" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#services">Nos services</a>
         <a href="#visas">Visas</a>
@@ -124,6 +136,8 @@
             </div>
             <div class="full"><label for="reqDetails">Informations complémentaires</label><textarea id="reqDetails" name="details" rows="3" placeholder="Ajoutez toute précision utile..."></textarea></div>
           </div>
+          <label class="privacy-consent"><input type="checkbox" name="privacyConsent" required> <span>J’accepte que mes informations soient utilisées pour traiter ma demande. <a href="politique-confidentialite.html" target="_blank" rel="noopener">Lire la politique de confidentialité</a>.</span></label>
+          <p class="form-feedback" id="serviceRequestFeedback" role="status" aria-live="polite" hidden></p>
           <button type="submit" class="btn btn-primary modal-submit">Envoyer ma demande</button>
           <small class="modal-note">Après envoi, une confirmation s’affichera. WhatsApp s’ouvrira avec les détails destinés au Secrétariat. Ne joignez aucun numéro de passeport ni document sensible ici.</small>
         </form>
@@ -307,7 +321,7 @@
           </div>
           <form class="contact-form" id="contactForm">
             <h3>Envoyez-nous votre demande</h3>
-            <p>Remplissez les informations ci-dessous. Votre demande sera préparée dans WhatsApp.</p>
+            <p>Votre demande sera enregistrée auprès de notre Secrétariat. Nous vous répondrons pour la suite.</p>
             <label for="name">Votre nom</label><input id="name" name="name" type="text" placeholder="Nom complet" required>
             <label for="phone">Votre numéro de téléphone</label><input id="phone" name="phone" type="tel" placeholder="+256 ..." required>
             <label for="subject">Votre besoin</label>
@@ -316,8 +330,10 @@
               <option>Billet d'avion</option><option>Visa Canada</option><option>Visa Brésil</option><option>Visa Schengen</option><option>Visa Chine</option><option>Passeport congolais</option><option>Autre document administratif</option><option>Autre demande</option>
             </select>
             <label for="message">Votre message</label><textarea id="message" name="message" rows="4" placeholder="Expliquez brièvement votre demande..."></textarea>
-            <button class="btn btn-primary form-submit" type="submit">Envoyer via WhatsApp <span>↗</span></button>
-            <small class="form-hint">Le formulaire ouvre WhatsApp avec votre message prérempli. Aucun paiement n'est effectué sur ce site.</small>
+            <label class="privacy-consent"><input type="checkbox" name="privacyConsent" required> <span>J’accepte que mes informations soient utilisées pour traiter ma demande. <a href="politique-confidentialite.html" target="_blank" rel="noopener">Lire la politique de confidentialité</a>.</span></label>
+            <p class="form-feedback" id="contactFeedback" role="status" aria-live="polite" hidden></p>
+            <button class="btn btn-primary form-submit" type="submit">Envoyer ma demande <span>↗</span></button>
+            <small class="form-hint">Votre demande est transmise au Secrétariat. Aucun paiement n’est effectué sur ce site.</small>
           </form>
         </div>
       </div>
@@ -331,7 +347,7 @@
       <div><h4>Nos services</h4><a href="#billets">Billets d'avion</a><a href="#visas">Visas</a><a href="#passeports">Passeports</a><a href="#passeports">Documents administratifs</a></div>
       <div><h4>Nous trouver</h4><p>AGRO PLAZZA, LEVEL 5<br>Opposite Cooper Complex<br>Kampala, Uganda</p><a href="tel:+256769019634">+256 769 019 634</a><a href="tel:+256790266167">+256 790 266 167</a></div>
     </div>
-    <div class="footer-bottom"><div class="container"><span>© <span id="year"></span> MULPS TRAVEL AGENCY. Tous droits réservés.</span><span>Follow Your Dreams. · <a href="https://mulps-admin-portal.onrender.com/admin.html" style="color:#c7d8f1">Espace administratif</a></span></div></div>
+    <div class="footer-bottom"><div class="container"><span>© <span id="year"></span> MULPS TRAVEL AGENCY. Tous droits réservés.</span><span>Follow Your Dreams. · <a href="politique-confidentialite.html" style="color:#c7d8f1">Confidentialité</a> · <a href="https://mulps-admin-portal.onrender.com/admin.html" style="color:#c7d8f1">Espace administratif</a></span></div></div>
   </footer>
 
   <a class="whatsapp-float" href="https://wa.me/256790266167?text=Bonjour%20MULPS%20TRAVEL%20AGENCY%2C%20je%20souhaite%20obtenir%20des%20informations." target="_blank" rel="noopener" aria-label="Contacter MULPS sur WhatsApp">☏ <span>WhatsApp</span></a>
