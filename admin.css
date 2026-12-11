@@ -79,3 +79,14 @@
 .task-work-panel a{display:inline-block;margin:6px 0;color:#174f91;text-decoration:underline}
 .task-work-panel .danger{background:#9d2626;color:#fff;border:0;border-radius:8px;padding:10px 14px}
 .task-work-panel .secondary{background:#e9eef5;color:#183b63;border:0;border-radius:8px;padding:10px 14px}
+
+
+.notification-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.notification-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.notification-actions button{white-space:nowrap}
+.notification-item>div:first-child{flex:1;min-width:220px}
+.notification-item .primary,.notification-item .secondary,.notification-item .danger{border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+.notification-item .danger,.notification-tools .danger{background:#a92e35;color:#fff}
+.notification-item .primary{background:#173d70;color:#fff}
+.notification-item .secondary{background:#e8edf4;color:#183b63}
+@media(max-width:640px){.notification-actions{width:100%}.notification-actions button{flex:1}}
