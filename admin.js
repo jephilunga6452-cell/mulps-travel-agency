@@ -25,7 +25,7 @@ $("requestsDescription").textContent=isDG?"Consultez les dossiers transmis par l
 $("messagesDescription").textContent=isDG?"Envoyez vos instructions au Secrétariat et consultez ses réponses.":"Consultez les instructions de la Direction Générale et répondez depuis cet espace.";
 $("paymentPanel").hidden=isDG;
 $("staffPanel").hidden=!isDG;
-$("auditPanel").hidden=!isDG;initSidebarNavigation();$("financePanel").hidden=!isDG;
+$("auditPanel").hidden=!isDG;$("financePanel").hidden=!isDG;initSidebarNavigation();
 await refresh()}catch(e){if(currentUser){$("loginPanel").hidden=true;$("appPanel").hidden=false;const box=$("dashboardHome");if(box)box.insertAdjacentHTML("afterbegin",'<p class="error">Certaines données n’ont pas pu être chargées : '+esc(e.message)+'. Votre session reste ouverte. Actualisez la page dans un instant.</p>');}else{$("loginError").textContent=e.message;$("loginPanel").hidden=false;$("appPanel").hidden=true;}}}
 function renderDashboard(dg,countStatus,total,paid=0,expected=0){
 const L=String.fromCharCode(60), money=n=>Number(n||0).toLocaleString("fr-FR")+" UGX";
