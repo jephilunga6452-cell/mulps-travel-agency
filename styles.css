@@ -476,3 +476,55 @@ a:focus-visible,button:focus-visible{outline:3px solid #efbd45;outline-offset:3p
  .contact-band{padding:31px 0}
  .footer-main{gap:25px 18px}
 }
+
+
+/* Finition design — navigation, boutons et fenêtre de demande */
+.site-header{background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:1px solid #dfe8f4}
+.nav-wrap{gap:18px}
+.main-nav{gap:clamp(9px,1.25vw,18px);font-size:12px;white-space:nowrap}
+.main-nav a:not(.nav-cta){font-weight:800;color:#17345e}
+.main-nav a:not(.nav-cta):hover{color:#1459ad}
+.main-nav .nav-cta{padding:13px 18px;border-radius:999px;background:linear-gradient(135deg,#092653,#1459ad);border:1px solid rgba(239,189,69,.65);box-shadow:0 8px 20px rgba(7,31,71,.16)}
+.btn{border-radius:12px;min-height:48px;letter-spacing:.1px}
+.btn-primary,.flight-copy .btn{background:linear-gradient(135deg,#082653,#1459ad);box-shadow:0 9px 22px rgba(8,38,83,.16)}
+.btn-gold{background:linear-gradient(135deg,#ffe39a,#e9b33c);border:1px solid #e3ae39;color:#10264b}
+.quick-item{border-radius:15px;transition:transform .22s,box-shadow .22s,border-color .22s}
+.quick-item:hover{transform:translateY(-4px);border-color:#c6d8ed!important;box-shadow:0 16px 34px rgba(8,35,76,.11)}
+.service-card,.visa-card,.agency-info-card{transition:transform .24s ease,box-shadow .24s ease}
+.service-card:hover,.visa-card:hover,.agency-info-card:hover{transform:translateY(-5px)}
+.service-modal{padding:22px;background:rgba(3,15,37,.72);backdrop-filter:blur(7px);overflow-y:auto}
+.service-dialog{width:min(680px,100%);max-height:min(90vh,850px);padding:0;border:1px solid rgba(255,255,255,.7);border-radius:23px;box-shadow:0 30px 90px rgba(0,0,0,.36);overflow:auto}
+.service-dialog:before{content:"MULPS TRAVEL AGENCY  •  FOLLOW YOUR DREAMS";display:block;padding:18px 28px;background:linear-gradient(110deg,#061735,#0c3978 72%,#1459ad);color:#f7d477;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.service-dialog h2{margin:23px 54px 7px 28px;font-size:clamp(23px,4vw,30px);letter-spacing:-.7px}
+.service-dialog .modal-intro{margin:0 28px 22px;color:#64758d;font-size:13px}
+.service-dialog form{padding:0 28px 28px}
+.service-dialog .modal-close{top:12px;right:15px;width:40px;height:40px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);font-size:24px;z-index:2}
+.service-dialog label{font-size:12px;color:#17345e;margin-bottom:7px}
+.service-dialog input,.service-dialog select,.service-dialog textarea{border:1px solid #d8e3f0;border-radius:11px;background:#f9fbfe;padding:13px 14px;font-size:13px;transition:border-color .2s,box-shadow .2s}
+.service-dialog input:focus,.service-dialog select:focus,.service-dialog textarea:focus{outline:0;border-color:#4c8bd0;box-shadow:0 0 0 4px rgba(20,89,173,.11);background:#fff}
+.service-form-grid{gap:16px}
+.service-dialog .privacy-consent{padding:13px;border-radius:11px;background:#f4f8fd;border-color:#e1eaf4;font-size:11px}
+.service-dialog .modal-submit{min-height:52px;border-radius:12px;background:linear-gradient(135deg,#092653,#1459ad);box-shadow:0 10px 24px rgba(8,38,83,.18);font-size:14px}
+.service-dialog .modal-note{font-size:10px;line-height:1.6;color:#7c8ba0}
+.form-feedback{border-radius:11px}
+@media(max-width:1100px){
+ .nav-wrap{gap:12px}
+ .brand{width:155px}
+ .main-nav{gap:9px;font-size:11px}
+ .main-nav .nav-cta{padding:11px 13px}
+}
+@media(max-width:760px){
+ .nav-wrap{height:74px}
+ .main-nav{top:74px;white-space:normal;padding:12px 20px 20px}
+ .main-nav a:not(.nav-cta){padding:13px 8px}
+ .main-nav .nav-cta{border-radius:10px;margin-top:9px;padding:14px}
+ .service-modal{align-items:flex-end;padding:10px}
+ .service-dialog{width:100%;max-height:92vh;border-radius:20px 20px 12px 12px}
+ .service-dialog:before{padding:15px 20px;font-size:9px}
+ .service-dialog h2{margin:20px 50px 6px 20px}
+ .service-dialog .modal-intro{margin:0 20px 17px}
+ .service-dialog form{padding:0 20px 22px}
+ .service-dialog .modal-close{right:11px;top:9px;width:36px;height:36px}
+ .service-form-grid{grid-template-columns:1fr;gap:12px}
+ .service-form-grid .full{grid-column:auto}
+}
