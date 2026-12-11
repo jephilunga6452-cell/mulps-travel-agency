@@ -26,10 +26,11 @@
 <body>
   <div class="topbar">
     <div class="container topbar-inner">
-      <span>Kampala, Uganda</span>
+      <span class="topbar-location">📍 Kampala, Uganda</span>
       <div class="topbar-contacts">
-        <a href="tel:+256769019634">Direction générale : +256 769 019 634</a>
-        <a href="tel:+256790266167">Secrétariat : +256 790 266 167</a>
+        <a href="tel:+256769019634">☎ +256 769 019 634</a>
+        <a href="tel:+256790266167">✉ Secrétariat · WhatsApp +256 790 266 167</a>
+        <span class="topbar-hours">◷ Lun – Sam · 8h00 – 18h00</span>
       </div>
     </div>
   </div>
@@ -43,12 +44,13 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" id="main-navigation" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
+        <a class="nav-home" href="#accueil">⌂ Accueil</a>
         <a href="#services">Nos services</a>
-        <a href="#demande" data-service="visa">Visas</a>
-        <a href="#demande" data-service="passport">Passeports & documents</a>
-        <a href="#demande" data-service="flight">Billets d'avion</a>
-        <a href="#contact" class="nav-cta" data-service="other">Faire une demande</a>
+        <a href="#demande" data-service="visa">Visas⌄</a>
+        <a href="#demande" data-service="passport">▣ Passeports & documents⌄</a>
+        <a href="#demande" data-service="flight">✈ Billets d'avion⌄</a>
+        <a href="#contact">À propos</a>
+        <a href="#demande" class="nav-cta" data-service="other">Faire une demande</a>
       </nav>
     </div>
   </header>
@@ -140,22 +142,23 @@
       <div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> Votre agence de confiance à Kampala</div>
-          <h1>Votre passeport congolais. Vos billets d’avion. <em>Vos projets avancent.</em></h1>
-          <p class="hero-lead">MULPS TRAVEL AGENCY vous accompagne dans vos démarches de passeport congolais biométrique et vous aide à organiser vos voyages vers toutes les destinations.</p>
+          <div class="eyebrow"><span></span> MULPS TRAVEL AGENCY</div>
+          <h1>Votre partenaire de voyage à <em>Kampala</em></h1>
+          <p class="hero-lead">Passeports, visas, billets d’avion et bien plus encore… Nous vous accompagnons à chaque étape de vos projets.</p>
+          <div class="hero-highlights">
+            <button type="button" data-service="flight"><span>✈</span><strong>Billets d’avion</strong><small>Toutes destinations</small></button>
+            <button type="button" data-service="passport"><span>▣</span><strong>Passeport congolais</strong><small>Assistance à Kampala</small></button>
+            <button type="button" data-service="visa"><span>✓</span><strong>Assistance visa</strong><small>Accompagnement professionnel</small></button>
+          </div>
           <div class="hero-actions">
-            <a class="btn btn-primary hero-passport-cta" href="#demande" data-service="passport">Demander un passeport <span>↗</span></a>
-            <a class="btn btn-gold" href="#demande" data-service="flight">Réserver un billet <span>↗</span></a>
+            <a class="btn btn-gold" href="#demande" data-service="other">✦ Voyagez sereinement avec MULPS ! <span>➜</span></a>
           </div>
-          <div class="hero-trust">
-            <div class="trust-icon">✦</div>
-            <p><strong>Follow Your Dreams</strong><br>Un accompagnement de proximité à Kampala.</p>
-          </div>
+          <div class="hero-trust"><div class="trust-icon">✦</div><p><strong>Follow Your Dreams</strong><br>Un accompagnement de proximité à Kampala.</p></div>
         </div>
         <div class="hero-visual">
           <div class="hero-image-frame">
-            <span class="hero-image-label">Billets d’avion · Toutes destinations</span>
-            <img class="hero-photo" src="assets/billets-avion.jpeg" alt="Affiche MULPS Travel Agency pour la vente de billets d’avion et les compagnies aériennes">
+            <span class="hero-image-label">BILLETS D’AVION · TOUTES DESTINATIONS</span>
+            <img class="hero-photo" src="assets/billets-avion.jpeg" alt="Offre de billets d’avion MULPS Travel Agency">
           </div>
           <div class="floating-card"><span class="floating-icon">✈</span><div><strong>Le monde à votre portée</strong><small>Afrique · Europe · Asie · Amériques</small></div></div>
           <div class="hero-stamp">MULPS<br><small>TRAVEL AGENCY</small></div>
@@ -189,9 +192,10 @@
 
     <section class="quick-services">
       <div class="container quick-grid">
-        <a href="#billets" class="quick-item"><span class="quick-icon">✈</span><span><strong>Billets d'avion</strong><small>Toutes destinations</small></span><b>↗</b></a>
-        <a href="#visas" class="quick-item"><span class="quick-icon">◎</span><span><strong>Accompagnement visa</strong><small>Canada, Brésil, Schengen, Chine</small></span><b>↗</b></a>
-        <a href="#passeports" class="quick-item"><span class="quick-icon">▣</span><span><strong>Passeports & documents</strong><small>Assistance aux Congolais à Kampala</small></span><b>↗</b></a>
+        <a href="#demande" data-service="passport" class="quick-item"><img src="assets/passeports-congolais.jpeg" alt=""><span><strong>Passeports & documents</strong><small>Vos démarches en toute simplicité</small></span><b>➜</b></a>
+        <a href="#demande" data-service="visa" class="quick-item"><img src="assets/visa-schengen.webp" alt=""><span><strong>Visas</strong><small>Voyagez partout dans le monde</small></span><b>➜</b></a>
+        <a href="#demande" data-service="flight" class="quick-item"><img src="assets/billets-avion.jpeg" alt=""><span><strong>Billets d’avion</strong><small>Réservez vos vols</small></span><b>➜</b></a>
+        <a href="#services" class="quick-item"><span class="quick-illustration">✦</span><span><strong>Nos services</strong><small>Un accompagnement sur mesure</small></span><b>➜</b></a>
       </div>
     </section>
 
