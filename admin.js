@@ -138,7 +138,7 @@ $("backupForm").onsubmit=async e=>{
   const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mulps-backup-"+new Date().toISOString().slice(0,10)+".enc";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   $("backupPassword").value="";feedback.textContent="✓ Sauvegarde téléchargée. Conservez-la dans un espace privé, distinct du serveur.";await loadAudit();
  }catch(err){feedback.textContent="Échec de la sauvegarde : "+err.message;}
- finally{button.disabled=false;button.textContent="Télécharger une sauvegarde complète (.json.gz)";}
+ finally{button.disabled=false;button.textContent="Télécharger une sauvegarde chiffrée (.enc)";}
 };
 $("expenseForm").onsubmit=async e=>{
  e.preventDefault();const id=$("expenseId").value,payload={category:$("expenseCategory").value,description:$("expenseDescription").value.trim(),amount:$("expenseAmount").value,expenseDate:$("expenseDate").value,paymentMethod:$("expenseMethod").value,reference:$("expenseReference").value.trim()};
