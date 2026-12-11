@@ -77,6 +77,23 @@ async function loadStaff(){const d=await api("/staff");$("staffList").innerHTML=
 $("messageForm").onsubmit=async e=>{e.preventDefault();try{await api("/internal-messages",{method:"POST",body:JSON.stringify({message:$("internalMessage").value,reference:$("messageRef").value})});$("internalMessage").value="";await loadMessages()}catch(e){alert(e.message)}};
 async function loadMessages(){const d=await api("/internal-messages");$("messages").innerHTML=d.messages.map(m=>'<article><b>'+esc(m.sender_email||"Personnel")+'</b><small>'+fmt(m.created_at)+'</small><p>'+esc(m.message)+'</p></article>').join("")}
 async function loadAudit(){const d=await api("/audit");$("auditList").innerHTML=d.logs.map(x=>'<p><b>'+esc(x.actor_email||"système")+'</b> · '+esc(x.action)+' '+esc(x.entity_type)+' #'+esc(x.entity_id)+' · '+fmt(x.created_at)+(x.reason?" · Motif : "+esc(x.reason):"")+'</p>').join("")}
+// Uniformise les retours visuels de tous les formulaires d'administration.
+function enhanceSubmitFeedback(){
+ document.querySelectorAll("form").forEach(form=>{
+  if(form.dataset.submitFeedbackBound==="1")return;
+  form.dataset.submitFeedbackBound="1";
+  const original=form.onsubmit;
+  if(typeof original!=="function")return;
+  form.onsubmit=async function(event){
+   const button=form.querySelector('button[type="submit"],button:not([type])');
+   const label=button?button.textContent.trim():"";
+   if(button){button.disabled=true;button.dataset.originalLabel=label;button.textContent="Traitement en cours…";}
+   try{return await original.call(this,event);}
+   finally{if(button){button.disabled=false;button.textContent=button.dataset.originalLabel||label;}}
+  };
+ });
+}
+enhanceSubmitFeedback();
 const recoveryToken=new URLSearchParams(location.search).get("reset");
 if(recoveryToken){$("loginPanel").hidden=true;$("resetPanel").hidden=false;}
 else start();
