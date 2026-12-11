@@ -28,7 +28,7 @@ $("financePanel").hidden=false;
 $("financePanel").querySelector("h2").textContent=isDG?"Rapport financier — Direction Générale":"Rapport financier — Secrétariat (lecture seule)";
 $("financePanel").querySelector("p").textContent="Consultation des encaissements enregistrés. Toute modification des paiements reste réservée au Secrétariat via le panneau Paiements.";
 $("staffPanel").hidden=!isDG;
-$("auditPanel").hidden=!isDG;$("financePanel").hidden=!isDG;initSidebarNavigation();
+$("auditPanel").hidden=!isDG;$("financePanel").hidden=false;initSidebarNavigation();
 await refresh();startLiveUpdates()}catch(e){if(currentUser){$("loginPanel").hidden=true;$("appPanel").hidden=false;const box=$("dashboardHome");if(box)box.insertAdjacentHTML("afterbegin",'<p class="error">Certaines données n’ont pas pu être chargées : '+esc(e.message)+'. Votre session reste ouverte. Actualisez la page dans un instant.</p>');}else{$("loginError").textContent=e.message;$("loginPanel").hidden=false;$("appPanel").hidden=true;}}}
 function renderDashboard(dg,countStatus,total,paid=0,expected=0){
 const L=String.fromCharCode(60), money=n=>Number(n||0).toLocaleString("fr-FR")+" UGX";
