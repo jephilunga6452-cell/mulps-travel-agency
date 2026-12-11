@@ -27,15 +27,6 @@ const returnDateGroup = document.getElementById("flightReturnDate");
 const tripTypeSelect = document.getElementById("flightType");
 const returnDateInput = document.getElementById("flightReturnWhen");
 const departureDateInput = document.getElementById("flightWhen");
-function syncReturnDateField() {
-  const isRoundTrip = tripTypeSelect.value === "Aller-retour";
-  returnDateGroup.hidden = !isRoundTrip;
-  returnDateInput.required = isRoundTrip;
-  if (!isRoundTrip) returnDateInput.value = "";
-  returnDateInput.min = departureDateInput.value || "";
-}
-tripTypeSelect.addEventListener("change", syncReturnDateField);
-departureDateInput.addEventListener("change", syncReturnDateField);
 const serviceNames = {
   passport: "Passeport congolais à Kampala",
   visa: "Accompagnement visa",
