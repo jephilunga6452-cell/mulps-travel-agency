@@ -737,3 +737,42 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3c34e;outline-offset:3p
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* En-tête : mieux distinguer « Accueil » et alléger la dominante bleue */
+.site-header{
+  background:rgba(255,255,255,.985);
+  box-shadow:0 6px 22px rgba(13,34,65,.07);
+}
+.main-nav{
+  background:#fbfcfe;
+  border-color:#e8edf4;
+  box-shadow:0 5px 18px rgba(13,34,65,.045);
+}
+.main-nav a:not(.nav-cta){
+  color:#34445e;
+}
+.main-nav a:not(.nav-cta):hover{
+  color:#082f70;
+  background:#f1f4f8;
+}
+.main-nav .nav-home{
+  color:#10264b!important;
+  background:linear-gradient(135deg,#ffe7a0,#f3c34e)!important;
+  border:1px solid #e6b63e;
+  box-shadow:0 5px 13px rgba(190,143,25,.17);
+  padding:10px 18px;
+  border-radius:999px;
+}
+.main-nav .nav-home:hover{
+  color:#10264b!important;
+  background:linear-gradient(135deg,#ffedbd,#f5cf69)!important;
+}
+@media(max-width:760px){
+  .main-nav .nav-home{
+    background:#fff6df!important;
+    border-color:#f0d58c;
+    box-shadow:none;
+    text-align:center;
+  }
+}
