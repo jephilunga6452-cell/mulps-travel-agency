@@ -938,3 +938,37 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3c34e;outline-offset:3p
   .contact-details .contact-card strong{font-size:16px!important}
   .contact-details .contact-card small{font-size:11px!important}
 }
+
+
+/* Ruban principal de l'en-tête : bleu ciel doux au lieu du blanc */
+.site-header{
+  background:linear-gradient(105deg,#e8f3ff 0%,#dcecff 52%,#eaf5ff 100%)!important;
+  border-bottom:1px solid #c7dcf3;
+  box-shadow:0 7px 22px rgba(20,64,112,.11);
+}
+.site-header .nav-wrap{
+  background:transparent;
+}
+.main-nav{
+  background:rgba(232,243,255,.88)!important;
+  border:1px solid rgba(151,187,224,.55)!important;
+  box-shadow:0 5px 17px rgba(23,67,115,.08)!important;
+}
+.main-nav a:not(.nav-cta){
+  color:#183b66!important;
+}
+.main-nav a:not(.nav-cta):hover{
+  background:#d4e7fb!important;
+  color:#082b56!important;
+}
+.main-nav .nav-home{
+  background:linear-gradient(135deg,#ffe7a0,#f3c34e)!important;
+}
+@media(max-width:760px){
+  .site-header{
+    background:linear-gradient(110deg,#e6f2ff,#d8eaff)!important;
+  }
+  .main-nav{
+    background:#eaf4ff!important;
+  }
+}
