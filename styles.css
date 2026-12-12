@@ -881,3 +881,60 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3c34e;outline-offset:3p
   .section-heading>p{color:#42536d;font-size:13px}
   .quick-item img,.quick-illustration{width:56px;height:56px;flex-basis:56px}
 }
+
+
+/* Coordonnées : contraste fort et lecture immédiate */
+.contact-details .contact-card,
+.contact-details a.contact-card,
+.contact-details .address-card{
+  background:linear-gradient(115deg,#082653 0%,#104783 100%)!important;
+  border:1px solid #d5a936!important;
+  color:#fff!important;
+  box-shadow:0 10px 24px rgba(5,27,61,.18)!important;
+  min-height:76px;
+  padding:16px 20px!important;
+}
+.contact-details .contact-card span,
+.contact-details .contact-card strong,
+.contact-details .contact-card b{
+  color:#fff!important;
+  opacity:1!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+}
+.contact-details .contact-card small{
+  display:block;
+  color:#ffdf8b!important;
+  opacity:1!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  letter-spacing:.045em;
+  margin-bottom:5px;
+}
+.contact-details .contact-card strong{
+  display:block;
+  color:#fff!important;
+  font-size:18px!important;
+  line-height:1.35;
+  font-weight:850!important;
+  letter-spacing:.015em;
+}
+.contact-details .contact-card .contact-icon{
+  background:linear-gradient(145deg,#ffe39a,#eab83e)!important;
+  color:#09254b!important;
+  border:1px solid rgba(255,255,255,.55);
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  flex:0 0 46px;
+}
+.contact-details .contact-card:hover{
+  background:linear-gradient(115deg,#0b3268 0%,#15569b 100%)!important;
+  transform:translateY(-2px);
+}
+@media(max-width:760px){
+  .contact-details .contact-card{padding:14px 15px!important;min-height:70px}
+  .contact-details .contact-card strong{font-size:16px!important}
+  .contact-details .contact-card small{font-size:11px!important}
+}
