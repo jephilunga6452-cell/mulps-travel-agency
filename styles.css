@@ -715,3 +715,25 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3c34e;outline-offset:3p
   .passport-highlight{border-radius:20px}
   .contact-form{padding:19px}
 }
+
+
+/* Finitions légères après première validation visuelle */
+.main-nav a:not(.nav-cta){border-radius:10px;padding:9px 11px}
+.hero-actions a,.hero-actions button,.ph-btn,.contact-form button,.service-dialog button[type=submit]{letter-spacing:.01em}
+.hero-actions a:active,.hero-actions button:active,.ph-btn:active,.contact-form button:active,.service-dialog button[type=submit]:active{transform:translateY(0) scale(.985)}
+.hero-highlights button:focus-visible,.quick-item:focus-visible,.text-link:focus-visible{outline:3px solid #f3c34e;outline-offset:4px}
+.service-card,.visa-card,.quick-item,.contact-card{will-change:transform}
+.visa-card-body{padding:22px}
+.service-card{padding:26px}
+.contact-card{backdrop-filter:blur(8px)}
+.contact-form label,.service-dialog label{font-weight:700;color:#17345d}
+.contact-form button:disabled,.service-dialog button[type=submit]:disabled{opacity:.7;cursor:wait;transform:none}
+.site-footer{border-top:3px solid #d9a82d}
+@media(max-width:760px){
+ .main-nav a:not(.nav-cta){padding:11px 12px}
+ .service-card{padding:21px}
+ .visa-card-body{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
