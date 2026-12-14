@@ -83,7 +83,6 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && serviceModal.classList.contains("open")) closeServiceForm();
 });
 
-const PUBLIC_REQUEST_ENDPOINT = "https://mulps-admin-portal.onrender.com/api/requests";
 function setFormFeedback(element, message, whatsappText = "") {
   element.hidden = false;
   element.replaceChildren();
@@ -96,31 +95,27 @@ function setFormFeedback(element, message, whatsappText = "") {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.className = "feedback-whatsapp";
-    link.textContent = " Continuer sur WhatsApp";
+    link.textContent = " Ouvrir WhatsApp avec ma demande";
     element.appendChild(link);
   }
 }
-async function savePublicRequest(payload) {
-  const response = await fetch(PUBLIC_REQUEST_ENDPOINT, {
-    method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify(payload)
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "Votre demande n’a pas pu être enregistrée.");
-  return result;
-}
-function requestWhatsappMessage(reference, name, phone, service, details) {
+function requestWhatsappMessage(name, phone, service, details) {
   const lines = [
     "Bonjour MULPS TRAVEL AGENCY,",
-    "Je viens d’envoyer une demande depuis le site officiel.",
-    "Référence : " + reference,
-    "Service : " + service,
+    "Je vous contacte depuis le formulaire du site officiel.",
+    "Service demandé : " + service,
     "Nom : " + name,
     "Téléphone : " + phone,
     ...Object.entries(details || {}).filter(([key, value]) => value && key !== "source").map(([key, value]) => key + " : " + value)
   ];
-  return lines.join("\n");
+  return lines.join("\\n");
+}
+function sendRequestToWhatsApp(feedback, name, phone, service, details) {
+  const message = requestWhatsappMessage(name, phone, service, details);
+  const url = "https://wa.me/256790266167?text=" + encodeURIComponent(message);
+  setFormFeedback(feedback, "Votre demande est prête. WhatsApp va s’ouvrir avec les informations saisies. Vérifiez le message puis appuyez sur Envoyer dans WhatsApp.", message);
+  const whatsappWindow = window.open(url, "_blank");
+  if (!whatsappWindow) feedback.querySelector(".feedback-whatsapp")?.focus();
 }
 function localToday() {
   const now = new Date();
@@ -139,14 +134,10 @@ function syncReturnDateField() {
 tripTypeSelect.addEventListener("change", syncReturnDateField);
 departureDateInput.addEventListener("change", syncReturnDateField);
 
-serviceForm.addEventListener("submit", async event => {
+serviceForm.addEventListener("submit", event => {
   event.preventDefault();
   if (!serviceForm.reportValidity()) return;
-  const submitButton = serviceForm.querySelector('[type="submit"]');
   const feedback = document.getElementById("serviceRequestFeedback");
-  submitButton.disabled = true;
-  submitButton.textContent = "Enregistrement en cours…";
-  feedback.hidden = true;
   const data = new FormData(serviceForm);
   const detailFields = {
     passportNeed: data.get("passportNeed") || "",
@@ -159,32 +150,17 @@ serviceForm.addEventListener("submit", async event => {
     flightReturnWhen: data.get("flightReturnWhen") || "",
     otherNeed: data.get("otherNeed") || "",
     additionalDetails: data.get("details") || "",
-    source: "Site officiel"
+    source: "Site officiel MULPS"
   };
-  try {
-    const result = await savePublicRequest({
-      name: data.get("name"),
-      phone: data.get("phone"),
-      service: serviceNames[activeService],
-      details: detailFields
-    });
-    const message = requestWhatsappMessage(result.reference, data.get("name"), data.get("phone"), serviceNames[activeService], detailFields);
-    setFormFeedback(feedback, "Demande " + result.reference + " enregistrée. Notre Secrétariat va l’examiner et vous contacter.", message);
-    serviceForm.reset();
-    syncReturnDateField();
-  } catch (error) {
-    setFormFeedback(feedback, error.message || "Enregistrement impossible. Réessayez ou contactez directement notre Secrétariat.");
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Envoyer ma demande";
-  }
+  sendRequestToWhatsApp(feedback, data.get("name"), data.get("phone"), serviceNames[activeService], detailFields);
+  serviceForm.reset();
+  syncReturnDateField();
 });
 
-document.getElementById("contactForm").addEventListener("submit", async event => {
+document.getElementById("contactForm").addEventListener("submit", event => {
   event.preventDefault();
   const formElement = event.currentTarget;
   if (!formElement.reportValidity()) return;
-  const submitButton = formElement.querySelector('[type="submit"]');
   const feedback = document.getElementById("contactFeedback");
   const form = new FormData(formElement);
   const name = String(form.get("name") || "").trim();
@@ -192,20 +168,8 @@ document.getElementById("contactForm").addEventListener("submit", async event =>
   const service = String(form.get("subject") || "").trim();
   const details = {
     message: String(form.get("message") || "").trim(),
-    source: "Formulaire de contact du site officiel"
+    source: "Formulaire de contact du site officiel MULPS"
   };
-  submitButton.disabled = true;
-  submitButton.textContent = "Enregistrement en cours…";
-  feedback.hidden = true;
-  try {
-    const result = await savePublicRequest({name, phone, service, details});
-    const message = requestWhatsappMessage(result.reference, name, phone, service, details);
-    setFormFeedback(feedback, "Merci. Votre demande " + result.reference + " a été enregistrée et transmise à notre Secrétariat.", message);
-    formElement.reset();
-  } catch (error) {
-    setFormFeedback(feedback, error.message || "Enregistrement impossible. Veuillez réessayer ou nous contacter par téléphone.");
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Envoyer ma demande";
-  }
+  sendRequestToWhatsApp(feedback, name, phone, service, details);
+  formElement.reset();
 });
